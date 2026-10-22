@@ -1,0 +1,45 @@
+# MS&E 226 — Predicting EV charger siting in California
+
+One row = one California census tract (2020 boundaries, 11-digit GEOID).
+Outcome `has_dcfc` = 1 if the tract contains at least one open, public DC fast charging station (AFDC).
+
+## Setup
+
+Requires Python 3.9 or later (geopandas 1.x).
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Build the dataset
+
+1. Download the manual files below into `data/raw/` (keep the zips zipped).
+2. Set both API keys in the terminal (free; never put them in the code):
+   `export NREL_API_KEY=...` ([signup](https://developer.nlr.gov/signup/)) and
+   `export CENSUS_API_KEY=...` ([signup](https://api.census.gov/data/key_signup.html)).
+   They are only needed on the first run: the downloads are then cached in `data/raw/`.
+3. Run `python build_dataset.py`. Output: `data/processed/ca_tracts_dataset.csv` and `data/processed/build_log.json`.
+
+ACS, AFDC and OpenStreetMap substations are downloaded by the script on the first run and cached in `data/raw/`.
+
+## Data sources
+
+| # | Source | File in `data/raw/` | Download | Variables |
+|---|---|---|---|---|
+| 1 | OEHHA – CalEnviroScreen 5.0 | `calenviroscreen50.csv` | [data.ca.gov](https://data.ca.gov/dataset/calenviroscreen-5-0) | Diesel PM, PM2.5, traffic, education, region, population |
+| 2 | CalEPA – SB 535 DAC 2026 | `sb535_dac_2026.csv` | [data.ca.gov](https://data.ca.gov/dataset/sb-535-disadvantaged-communities-2026) | DAC flag |
+| 3 | US Census – ACS 5-year 2020–2024 | `acs5_2020_2024_ca_tracts.csv` (script, key required) | api.census.gov | Income, tenure, housing type, vehicles, population |
+| 4 | NREL – AFDC | `afdc_ca_dcfc_public_open.csv` (script, key required) | [AFDC](https://afdc.energy.gov/stations) | Outcome `has_dcfc` |
+| 5 | US Census – TIGER/Line 2024 tracts | `tl_2024_06_tract.zip` | [link](https://www2.census.gov/geo/tiger/TIGER2024/TRACT/tl_2024_06_tract.zip) | Tract polygons, land area |
+| 6 | US Census – TIGER/Line 2024 primary roads | `tl_2024_us_primaryroads.zip` | [link](https://www2.census.gov/geo/tiger/TIGER2024/PRIMARYROADS/tl_2024_us_primaryroads.zip) | Distance to highway |
+| 7 | US Census – 2020 Centers of Population | `CenPop2020_Mean_TR06.txt` | [link](https://www2.census.gov/geo/docs/reference/cenpop2020/tract/CenPop2020_Mean_TR06.txt) | Starting point for distances |
+| 8 | USDA ERS – RUCA 2020 | `RUCA-codes-2020-tract.csv` | [link](https://ers.usda.gov/sites/default/files/_laserfiche/DataFiles/53241/RUCA-codes-2020-tract.csv) | Urban / suburban / rural |
+| 9 | OpenStreetMap – substations (ODbL) | `osm_substations_ca.json` (script) | Overpass API | Distance to substation |
+
+## Repo rules
+
+- `data/` is not tracked. Never commit data, and above all never the holdout.
+- No API keys in the code or in notebooks.
+- `git pull` before you start working, commit and push when you stop.

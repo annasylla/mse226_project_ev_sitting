@@ -1,0 +1,13 @@
+# Data is never committed: file sizes, source licences, and the course rule
+# that the holdout stays out of shared tools until Part 2.
+data/
+
+# Secrets (API keys)
+.env
+
+# Python / Jupyter / macOS clutter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store

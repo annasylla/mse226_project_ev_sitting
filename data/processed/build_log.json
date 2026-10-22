@@ -1,0 +1,26 @@
+{
+  "build_date": "2026-10-22",
+  "acs_release": "2020-2024 5-year",
+  "versions": {
+    "pandas": "1.1.3",
+    "geopandas": "0.13.2",
+    "numpy": "1.19.2"
+  },
+  "osm_data_timestamp": "2026-07-15T15:22:01Z",
+  "afdc": {
+    "stations_kept": 2777,
+    "stations_snapped_500m": 0,
+    "stations_unassigned": 0,
+    "file": "data/raw/afdc_ca_dcfc_public_open.csv"
+  },
+  "join_no_match": {
+    "TIGER tracts": 0,
+    "ACS": 0,
+    "RUCA": 0,
+    "highway": 0,
+    "substations": 0
+  },
+  "n_zero_population_tracts": 25,
+  "n_duplicate_geoids": 0,
+  "n_rows": 9106
+}
