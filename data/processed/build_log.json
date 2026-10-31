@@ -1,10 +1,10 @@
 {
-  "build_date": "2026-10-22",
+  "build_date": "2026-10-31",
   "acs_release": "2020-2024 5-year",
   "versions": {
-    "pandas": "1.1.3",
-    "geopandas": "0.13.2",
-    "numpy": "1.19.2"
+    "pandas": "2.3.3",
+    "geopandas": "1.0.1",
+    "numpy": "2.0.2"
   },
   "osm_data_timestamp": "2026-07-15T15:22:01Z",
   "afdc": {

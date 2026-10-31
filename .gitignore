@@ -1,0 +1,13 @@
+# Raw and processed data are committed (small enough, and teammates can rebuild
+# without API keys). The holdout is not: course rule, it stays out of shared tools until Part 2.
+data/holdout/
+
+# Secrets (API keys)
+.env
+
+# Python / Jupyter / macOS clutter
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+.DS_Store
