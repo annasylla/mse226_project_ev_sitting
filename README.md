@@ -23,6 +23,18 @@ pip install -r requirements.txt
 3. Run `python build_dataset.py`. Output: `data/processed/ca_tracts_dataset.csv` and `data/processed/build_log.json`.
 
 ACS, AFDC and OpenStreetMap substations are downloaded by the script on the first run and cached in `data/raw/`.
+These cached files and the processed dataset are committed, so a fresh clone can rebuild without API keys.
+
+## Train / test split
+
+Run `python split_dataset.py` once, after the build: a random 80/20 split of the tracts (seed 226).
+Output: `data/processed/train.csv`, `data/holdout/test.csv` (not tracked by git) and `data/processed/split_log.json`.
+The same seed and dataset always give the same split, so a teammate can regenerate the identical test set.
+The script refuses to overwrite an existing test set.
+
+## Data exploration
+
+`data_exploration.ipynb` reads `data/processed/train.csv` only (questions (b) and (c): associations with the outcome and correlations among covariates).
 
 ## Data sources
 
@@ -40,6 +52,7 @@ ACS, AFDC and OpenStreetMap substations are downloaded by the script on the firs
 
 ## Repo rules
 
-- `data/` is not tracked. Never commit data, and above all never the holdout.
+- Raw and processed data are committed (small, and no API keys needed to rebuild). The holdout (`data/holdout/`) is never committed and is not opened before Part 2.
+- Use the shared `train.csv`; do not make your own split.
 - No API keys in the code or in notebooks.
 - `git pull` before you start working, commit and push when you stop.

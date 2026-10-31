@@ -59,7 +59,6 @@ FILES = {
 # Raw indicator values only -- no percentiles, no composite CES score.
 CES_COLS = {
     "geoid": "tract",
-    "ces_total_pop": "ACS2024Pop",
     "county_name": "county",
     "region": "region",
     "diesel_pm": "diesel",
@@ -164,7 +163,7 @@ def load_ces() -> pd.DataFrame:
     require_cols(df, CES_COLS.values(), "CalEnviroScreen")
     df = df[list(CES_COLS.values())].rename(columns={v: k for k, v in CES_COLS.items()})
     df["GEOID"] = to_geoid(df.pop("geoid"))
-    for c in ["ces_total_pop", "diesel_pm", "pm25", "traffic", "education"]:
+    for c in ["diesel_pm", "pm25", "traffic", "education"]:
         df[c] = pd.to_numeric(df[c], errors="coerce")   # CES missing-value codes become NaN
     return df
 
@@ -423,7 +422,7 @@ def main():
     df["county_fips"] = df["GEOID"].str[:5]                    # grouping ID (e.g. county CV), not a feature
 
     # 11e. Report only -- nothing is dropped here.
-    log["n_zero_population_tracts"] = int((df["ces_total_pop"].fillna(0) == 0).sum())
+    log["n_zero_population_tracts"] = int((df["acs_pop"].fillna(0) == 0).sum())
     log["n_duplicate_geoids"] = int(df["GEOID"].duplicated().sum())
     print(f"  zero-population tracts (kept): {log['n_zero_population_tracts']}")
     print(f"  duplicate GEOIDs (kept):       {log['n_duplicate_geoids']}")
@@ -433,7 +432,7 @@ def main():
             "pop_density_km2", "diesel_pm", "pm25", "traffic", "median_hh_income", "education",
             "sb535_dac", "zero_vehicle_share", "renter_share", "sf_detached_share", "housing_density_km2",
             "dist_highway_km", "dist_substation_km", "urban_class", "region",
-            "ces_total_pop", "acs_pop", "housing_units", "land_km2", "ruca_primary"]
+            "acs_pop", "housing_units", "land_km2", "ruca_primary"]
     df = df[cols].reset_index(drop=True)
     log["n_rows"] = int(len(df))
 
