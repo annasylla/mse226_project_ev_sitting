@@ -35,6 +35,7 @@ The script refuses to overwrite an existing test set.
 ## Data exploration
 
 `data_exploration.ipynb` reads `data/processed/train.csv` only (questions (b) and (c): associations with the outcome and correlations among covariates).
+
 `subgroup_analysis.ipynb` — question (d): natural subgroups and how they differ.
 
 `missing_values.ipynb` — question (e): what is missing, why, and the imputation we chose.
