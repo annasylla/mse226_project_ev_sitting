@@ -50,8 +50,17 @@ from impute import apply_imputer, load_params
 test_ready = apply_imputer(test, load_params())
 ```
 
-It also adds two indicator columns, `no_household` and `income_suppressed`. Do not refit the imputer on
-anything but `train.csv`.
+Inside cross-validation, refit per fold instead — the frozen constants have seen every fold, so using
+them there would leak:
+
+```python
+from impute import impute_fold
+tr, va = impute_fold(X.iloc[train_idx], X.iloc[valid_idx])
+```
+
+It also adds two indicator columns, `no_household` and `income_suppressed`. Nothing in `impute.py`
+writes to disk or modifies the frame you pass it: the filled values are always a copy, and
+`train.csv` and `ca_tracts_dataset.csv` stay as `build_dataset.py` wrote them.
 
 ## Data sources
 

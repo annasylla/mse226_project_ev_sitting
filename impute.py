@@ -1,19 +1,30 @@
 """
 MS&E 226 project -- missing-value handling, fit on the training set only.
 
-Part 1 fits the imputer on data/processed/train.csv and writes the constants to
-data/processed/impute_params.json.  Part 2 loads that file and applies it to the
-holdout unchanged, so no statistic is ever computed from test data:
+Nothing here modifies the data you pass it. Every function returns a new frame; the
+CSVs in data/processed/ are never written to.
 
-    from impute import fit_imputer, load_params, apply_imputer
+There are two separate places an imputer gets fit, and they need different scopes.
 
-    params = fit_imputer(train)                  # Part 1, once
-    params.save()
-    test_ready = apply_imputer(test, load_params())   # Part 2
+1. Inside cross-validation, for model selection. Refit on each training fold, so the
+   held-out fold contributes nothing to its own fill values:
 
-Two rules this file exists to enforce:
-  1. The fill values come from train and only from train.
+       for tr_idx, va_idx in folds:
+           tr, va = impute_fold(X.iloc[tr_idx], X.iloc[va_idx])
+
+2. Once, on the whole training set, for the final model applied to the holdout. At that
+   point the full training set *is* the training data, so this is the correct scope:
+
+       params = fit_imputer(train); params.save()        # Part 1, once
+       test_ready = apply_imputer(test, load_params())   # Part 2, computes nothing
+
+The saved data/processed/impute_params.json is for case 2 only. Do not use it inside a
+cross-validation loop -- its medians have seen every fold.
+
+Three rules this file exists to enforce:
+  1. Fill values come from training data only, at whatever scope is current.
   2. The outcome never enters the fill values -- has_dcfc is not read here.
+  3. The caller's frame is never mutated.
 """
 import json
 from dataclasses import dataclass, field
@@ -35,7 +46,11 @@ FLAG_COLS = ["no_household", "income_suppressed"]
 
 
 def add_flags(df):
-    """Mark the two kinds of tract whose values are missing for a reason worth keeping."""
+    """Mark the two kinds of tract whose values are missing for a reason worth keeping.
+
+    Both flags read only the row itself, never a training statistic, so they are identical
+    whether computed on a fold, the full training set or the holdout.
+    """
     out = df.copy()
     out["no_household"] = (out["housing_units"] == 0).astype(int)
     out["income_suppressed"] = (out["median_hh_income"].isna() & (out["housing_units"] > 0)).astype(int)
@@ -56,12 +71,32 @@ class ImputeParams:
 
 
 def fit_imputer(train, n_fit_rows=None):
-    """Column medians from the training set. Medians, not means: these columns are skewed."""
+    """Column medians from whatever rows you pass. Medians, not means: these columns are skewed.
+
+    Pass the whole training set for the final model, or a single training fold inside
+    cross-validation. The function does not know or care which -- keeping the scope right
+    is the caller's job, which is what impute_fold() is for.
+    """
     missing_cols = [c for c in IMPUTE_COLS if c not in train.columns]
     if missing_cols:
         raise KeyError(f"not in the training data: {missing_cols}")
-    return ImputeParams(medians={c: float(train[c].median()) for c in IMPUTE_COLS},
+    medians = {c: float(train[c].median()) for c in IMPUTE_COLS}
+    all_nan = [c for c, v in medians.items() if pd.isna(v)]
+    if all_nan:
+        raise ValueError(f"no non-missing values to take a median from, in: {all_nan}")
+    return ImputeParams(medians=medians,
                         n_fit_rows=int(len(train) if n_fit_rows is None else n_fit_rows))
+
+
+def impute_fold(train_fold, valid_fold):
+    """Fit on the training fold, apply to both. Use this inside cross-validation.
+
+    The validation fold never contributes to its own fill values, so a CV score computed
+    this way is not inflated by the imputation. Returns two new frames; the inputs are
+    left alone.
+    """
+    params = fit_imputer(train_fold)
+    return apply_imputer(train_fold, params), apply_imputer(valid_fold, params)
 
 
 def load_params(path=PARAMS_FILE):
@@ -77,7 +112,7 @@ def apply_imputer(df, params):
     """
     if set(params.medians) != set(IMPUTE_COLS):
         raise ValueError(f"params cover {sorted(params.medians)}, expected {sorted(IMPUTE_COLS)}")
-    out = add_flags(df)
+    out = add_flags(df)                                   # add_flags already copied
     out[IMPUTE_COLS] = out[IMPUTE_COLS].fillna(value=params.medians)
     still_missing = [c for c in out.columns if c != "has_dcfc" and out[c].isna().any()]
     if still_missing:
