@@ -42,8 +42,10 @@ The script refuses to overwrite an existing test set.
 ## Missing values
 
 `impute.py` holds the imputation. The fill values are the training-set medians of the seven incomplete
-columns, fit once in `missing_values.ipynb` and frozen in `data/processed/impute_params.json`. Part 2
-applies them to the holdout without recomputing anything:
+columns, fit once in `missing_values.ipynb` and frozen in `data/processed/impute_params.json`.
+`median_hh_income` is filled from the tract's own county (state median as a fallback for counties with
+fewer than 10 real values); the other six use the state median. Part 2 applies them to the holdout
+without recomputing anything:
 
 ```python
 from impute import apply_imputer, load_params
