@@ -64,6 +64,23 @@ It also adds two indicator columns, `no_household` and `income_suppressed`. Noth
 writes to disk or modifies the frame you pass it: the filled values are always a copy, and
 `train.csv` and `ca_tracts_dataset.csv` stay as `build_dataset.py` wrote them.
 
+## Cross-validation folds
+
+`folds.py` assigns each development tract to one of 5 folds, stratified on `has_dcfc`, seed 226. Run
+it once after `split_dataset.py`; it refuses to overwrite an existing `data/processed/folds.csv`,
+because re-carving the folds would make every result computed so far incomparable.
+
+Every model, every feature set and the baseline read that same file, so all comparisons use identical
+splits by construction:
+
+```python
+from folds import cv_splits
+for train_idx, valid_idx in cv_splits(train):
+    ...
+```
+
+Folds are matched on `GEOID`, not row order. The holdout has no folds.
+
 ## Data sources
 
 | # | Source | File in `data/raw/` | Download | Variables |
