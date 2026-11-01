@@ -1,0 +1,13 @@
+{
+  "fit_on": "data/processed/train.csv",
+  "n_fit_rows": 7285,
+  "medians": {
+    "median_hh_income": 97417.0,
+    "zero_vehicle_share": 0.0468152437871715,
+    "renter_share": 0.40604434435103864,
+    "sf_detached_share": 0.6322687138534999,
+    "education": 11.3709035642939,
+    "traffic": 425.7495,
+    "diesel_pm": 0.06281060150000001
+  }
+}

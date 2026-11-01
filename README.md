@@ -35,6 +35,23 @@ The script refuses to overwrite an existing test set.
 ## Data exploration
 
 `data_exploration.ipynb` reads `data/processed/train.csv` only (questions (b) and (c): associations with the outcome and correlations among covariates).
+`subgroup_analysis.ipynb` — question (d): natural subgroups and how they differ.
+
+`missing_values.ipynb` — question (e): what is missing, why, and the imputation we chose.
+
+## Missing values
+
+`impute.py` holds the imputation. The fill values are the training-set medians of the seven incomplete
+columns, fit once in `missing_values.ipynb` and frozen in `data/processed/impute_params.json`. Part 2
+applies them to the holdout without recomputing anything:
+
+```python
+from impute import apply_imputer, load_params
+test_ready = apply_imputer(test, load_params())
+```
+
+It also adds two indicator columns, `no_household` and `income_suppressed`. Do not refit the imputer on
+anything but `train.csv`.
 
 ## Data sources
 
