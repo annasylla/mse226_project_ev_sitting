@@ -1,0 +1,16 @@
+{
+  "model": "xgb #25",
+  "params": {
+    "max_depth": 3,
+    "learning_rate": 0.04383256332223402,
+    "n_estimators": 200,
+    "min_child_weight": 5,
+    "subsample": 0.7333215781244493,
+    "colsample_bytree": 0.9641609273468768,
+    "reg_lambda": 1.7353050301508643
+  },
+  "n_configs": 30,
+  "seed": 226,
+  "cv_log_loss_mean": 0.414979,
+  "cv_log_loss_std": 0.006734
+}
