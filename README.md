@@ -13,6 +13,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+On macOS, XGBoost also needs the OpenMP runtime: `brew install libomp`.
+
 ## Build the dataset
 
 1. Download the manual files below into `data/raw/` (keep the zips zipped).
@@ -81,6 +83,27 @@ for train_idx, valid_idx in cv_splits(train):
 ```
 
 Folds are matched on `GEOID`, not row order. The holdout has no folds.
+
+## Evaluating a model
+
+`evaluate.py` scores every model the same way: the shared folds, `impute_fold` inside each fold, and
+the same metrics. A model is a function `(train_fold, valid_fold) -> P(has_dcfc = 1)` for the
+validation rows; `sklearn_model` wraps any scikit-learn classifier and one-hot encodes `urban_class`
+and `region` from the training fold.
+
+```python
+from evaluate import cross_validate, summarize, sklearn_model, base_rate
+results = pd.concat([cross_validate(base_rate, train, "base rate"),
+                     cross_validate(sklearn_model(my_estimator), train, "my model")])
+summarize(results)
+```
+
+The primary metric is **log-loss**; ROC AUC, PR AUC, Brier and accuracy are reported alongside it.
+Accuracy alone is misleading here: always predicting "no charger" scores 0.82. The base rate scores
+log-loss 0.4715 on these folds — the bar to clear.
+
+`model_xgboost.ipynb` — XGBoost, tuned by random search over 30 configurations. Best: CV log-loss
+0.4150 ± 0.0067; scores and chosen settings in `results/`.
 
 ## Data sources
 
