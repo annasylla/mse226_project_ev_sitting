@@ -13,6 +13,8 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+On macOS, XGBoost also needs the OpenMP runtime: `brew install libomp`.
+
 ## Build the dataset
 
 1. Download the manual files below into `data/raw/` (keep the zips zipped).
@@ -99,6 +101,9 @@ summarize(results)
 The primary metric is **log-loss**; ROC AUC, PR AUC, Brier and accuracy are reported alongside it.
 Accuracy alone is misleading here: always predicting "no charger" scores 0.82. The base rate scores
 log-loss 0.4715 on these folds — the bar to clear.
+
+`model_xgboost.ipynb` — XGBoost, tuned by random search over 30 configurations. Best: CV log-loss
+0.4150 ± 0.0067; scores and chosen settings in `results/`.
 
 ## Data sources
 
