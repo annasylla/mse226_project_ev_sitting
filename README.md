@@ -36,6 +36,52 @@ The script refuses to overwrite an existing test set.
 
 `data_exploration.ipynb` reads `data/processed/train.csv` only (questions (b) and (c): associations with the outcome and correlations among covariates).
 
+`subgroup_analysis.ipynb` — question (d): natural subgroups and how they differ.
+
+`missing_values.ipynb` — question (e): what is missing, why, and the imputation we chose.
+
+## Missing values
+
+`impute.py` holds the imputation. The fill values are the training-set medians of the seven incomplete
+columns, fit once in `missing_values.ipynb` and frozen in `data/processed/impute_params.json`.
+`median_hh_income` is filled from the tract's own county (state median as a fallback for counties with
+fewer than 10 real values); the other six use the state median. Part 2 applies them to the holdout
+without recomputing anything:
+
+```python
+from impute import apply_imputer, load_params
+test_ready = apply_imputer(test, load_params())
+```
+
+Inside cross-validation, refit per fold instead — the frozen constants have seen every fold, so using
+them there would leak:
+
+```python
+from impute import impute_fold
+tr, va = impute_fold(X.iloc[train_idx], X.iloc[valid_idx])
+```
+
+It also adds two indicator columns, `no_household` and `income_suppressed`. Nothing in `impute.py`
+writes to disk or modifies the frame you pass it: the filled values are always a copy, and
+`train.csv` and `ca_tracts_dataset.csv` stay as `build_dataset.py` wrote them.
+
+## Cross-validation folds
+
+`folds.py` assigns each development tract to one of 5 folds, stratified on `has_dcfc`, seed 226. Run
+it once after `split_dataset.py`; it refuses to overwrite an existing `data/processed/folds.csv`,
+because re-carving the folds would make every result computed so far incomparable.
+
+Every model, every feature set and the baseline read that same file, so all comparisons use identical
+splits by construction:
+
+```python
+from folds import cv_splits
+for train_idx, valid_idx in cv_splits(train):
+    ...
+```
+
+Folds are matched on `GEOID`, not row order. The holdout has no folds.
+
 ## Data sources
 
 | # | Source | File in `data/raw/` | Download | Variables |
