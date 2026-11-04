@@ -91,10 +91,16 @@ the same metrics. A model is a function `(train_fold, valid_fold) -> P(has_dcfc 
 validation rows; `sklearn_model` wraps any scikit-learn classifier and one-hot encodes `urban_class`
 and `region` from the training fold.
 
+Every model is scored on the two feature sets defined in `evaluate.py` (`FEATURE_SETS`): **Set A**,
+19 covariates (everything except `acs_pop` and `housing_units`, which are exactly density × area), and
+**Set B**, 12 covariates, one per group of near-duplicates. `cross_validate_sets` scores an estimator
+on both and labels the rows `[A]` and `[B]`. Use it rather than `sklearn_model` alone, which defaults
+to every column.
+
 ```python
-from evaluate import cross_validate, summarize, sklearn_model, base_rate
+from evaluate import cross_validate, cross_validate_sets, summarize, base_rate
 results = pd.concat([cross_validate(base_rate, train, "base rate"),
-                     cross_validate(sklearn_model(my_estimator), train, "my model")])
+                     cross_validate_sets(my_estimator, train, "my model")])
 summarize(results)
 ```
 
@@ -102,8 +108,12 @@ The primary metric is **log-loss**; ROC AUC, PR AUC, Brier and accuracy are repo
 Accuracy alone is misleading here: always predicting "no charger" scores 0.82. The base rate scores
 log-loss 0.4715 on these folds — the bar to clear.
 
-`model_xgboost.ipynb` — XGBoost, tuned by random search over 30 configurations. Best: CV log-loss
-0.4150 ± 0.0067; scores and chosen settings in `results/`.
+| Notebook | Model | Set A | Set B |
+|---|---|---|---|
+| `model_logistic.ipynb` | Ridge logistic + density × `urban_class` | 0.4351 | 0.4375 |
+| `model_xgboost.ipynb` | XGBoost, random search over 30 configurations per set | 0.4158 | 0.4193 |
+
+Mean CV log-loss over the 5 folds. Per-fold scores and chosen settings are in `results/`.
 
 ## Data sources
 
