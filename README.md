@@ -105,6 +105,13 @@ log-loss 0.4715 on these folds — the bar to clear.
 `model_xgboost.ipynb` — XGBoost, tuned by random search over 30 configurations. Best: CV log-loss
 0.4150 ± 0.0067; scores and chosen settings in `results/`.
 
+`model_tree.ipynb` — a single CART tree: depth, leaf size and cost-complexity pruning. Best: CV log-loss 0.4401 ± 0.0086 (leaves ≥ 200 tracts, pruned to 15 leaves);
+results in `results/tree_*`.
+
+`model_random_forest.ipynb` — random forest: number of trees, then a grid over covariates per split × leaf size,
+compared fold by fold with the tree and XGBoost. Best: CV log-loss 0.4179 ± 0.0054 (500 trees, a third of the
+covariates per split, leaves ≥ 20 tracts); results in `results/rf_*`.
+
 ## Data sources
 
 | # | Source | File in `data/raw/` | Download | Variables |
