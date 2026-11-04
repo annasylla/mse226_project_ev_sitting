@@ -43,6 +43,34 @@ ID_COLS = ["GEOID", "county_fips", "county_name"]
 # whether to treat its codes as ordered or as categories is a modelling choice, not a default.
 CAT_COLS = ["urban_class", "region"]
 
+# The two feature sets Part 1 requires. Set B is nested inside Set A.
+#
+# Set A -- everything we have. acs_pop and housing_units are deliberately left out: they are
+# exactly pop_density_km2 * land_km2 and housing_density_km2 * land_km2, so after the log
+# transform they are an exact linear dependency and the design matrix loses rank. Nothing is
+# lost by dropping them -- any two of {count, density, area} determine the third.
+#
+# Set B -- one variable per group of near-duplicates, so every coefficient can be read on its
+# own. Dropped against Set A: housing_density_km2 (0.96 with pop_density_km2), renter_share
+# (-0.82 with sf_detached_share), education (-0.65 with income, 0.62 with sb535_dac),
+# pm25 (entangled with diesel_pm), region and ruca_primary (urban_class covers the gradient).
+# sb535_dac stays despite a near-zero marginal association: it is the stakeholder's variable,
+# and Set B is the first specification that holds density and road access fixed, which is the
+# only condition under which a DAC effect could appear.
+#
+# Both sets carry land_km2, because has_dcfc = 1 when a tract *contains* a charger and larger
+# tracts have more room to contain one; without it the A-vs-B gap is partly polygon size.
+# Both carry the two imputation flags, so the comparison is about covariates, not bookkeeping.
+FEATURE_SETS = {
+    "A": ["pop_density_km2", "housing_density_km2", "land_km2", "diesel_pm", "pm25", "traffic",
+          "median_hh_income", "education", "sb535_dac", "zero_vehicle_share", "renter_share",
+          "sf_detached_share", "dist_highway_km", "dist_substation_km", "urban_class", "region",
+          "ruca_primary", "no_household", "income_suppressed"],
+    "B": ["pop_density_km2", "land_km2", "diesel_pm", "traffic", "median_hh_income", "sb535_dac",
+          "zero_vehicle_share", "sf_detached_share", "dist_highway_km", "urban_class",
+          "no_household", "income_suppressed"],
+}
+
 # Lower is better for the losses, higher for the rest; summarize() needs this to rank.
 LOWER_IS_BETTER = {"log_loss": True, "brier": True, "roc_auc": False, "pr_auc": False,
                    "accuracy": False}
@@ -122,3 +150,18 @@ def sklearn_model(estimator, features=None):
         model = clone(estimator).fit(X_tr, tr[OUTCOME])
         return model.predict_proba(X_va)[:, 1]
     return fit_predict
+
+
+def cross_validate_sets(estimator, train, name, sets=("A", "B")):
+    """Score one scikit-learn estimator on every feature set. Part 1 requires both.
+
+    Results come back labelled "<name> [A]" and "<name> [B]", so summarize() lays them out as
+    the single comparison table the handout asks for. Prefer this over calling sklearn_model
+    directly: design_matrices defaults to every column, which silently makes the two sets
+    identical and is the easiest mistake to make here.
+    """
+    unknown = [s for s in sets if s not in FEATURE_SETS]
+    if unknown:
+        raise KeyError(f"unknown feature set(s) {unknown}; have {sorted(FEATURE_SETS)}")
+    return pd.concat([cross_validate(sklearn_model(estimator, FEATURE_SETS[s]), train, f"{name} [{s}]")
+                      for s in sets], ignore_index=True)
