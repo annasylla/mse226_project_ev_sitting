@@ -1,24 +1,50 @@
 {
-  "best": {
-    "model": "tree ccp=5.82e-04 leaf=200",
-    "params": {
-      "min_samples_leaf": 200,
-      "ccp_alpha": 0.0005824880190884562
+  "seed": 226,
+  "n_candidates_per_set": 140,
+  "sets": {
+    "A": {
+      "best": {
+        "model": "tree ccp=3.42e-04 leaf=200 [A]",
+        "params": {
+          "min_samples_leaf": 200,
+          "ccp_alpha": 0.000342049155965054
+        },
+        "n_leaves": 18,
+        "cv_log_loss_mean": 0.441989,
+        "cv_log_loss_std": 0.006582
+      },
+      "one_se": {
+        "model": "tree ccp=1.69e-03 leaf=1 [A]",
+        "params": {
+          "min_samples_leaf": 1,
+          "ccp_alpha": 0.0016892111708975424
+        },
+        "n_leaves": 5,
+        "cv_log_loss_mean": 0.448169,
+        "cv_log_loss_std": 0.006156
+      }
     },
-    "n_leaves": 15,
-    "cv_log_loss_mean": 0.440055,
-    "cv_log_loss_std": 0.008568
-  },
-  "one_se": {
-    "model": "tree ccp=1.69e-03 leaf=1",
-    "params": {
-      "min_samples_leaf": 1,
-      "ccp_alpha": 0.0016892111708975614
-    },
-    "n_leaves": 5,
-    "cv_log_loss_mean": 0.44747,
-    "cv_log_loss_std": 0.007006
-  },
-  "n_candidates": 140,
-  "seed": 226
+    "B": {
+      "best": {
+        "model": "tree ccp=4.69e-04 leaf=50 [B]",
+        "params": {
+          "min_samples_leaf": 50,
+          "ccp_alpha": 0.0004694697479673585
+        },
+        "n_leaves": 27,
+        "cv_log_loss_mean": 0.440959,
+        "cv_log_loss_std": 0.005083
+      },
+      "one_se": {
+        "model": "tree d=3 leaf=200 [B]",
+        "params": {
+          "min_samples_leaf": 200,
+          "max_depth": 3
+        },
+        "n_leaves": 8,
+        "cv_log_loss_mean": 0.445492,
+        "cv_log_loss_std": 0.005275
+      }
+    }
+  }
 }

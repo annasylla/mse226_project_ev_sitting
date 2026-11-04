@@ -1,12 +1,26 @@
 {
-  "model": "rf mf=0.33 leaf=20",
-  "params": {
-    "n_estimators": 500,
-    "max_features": 0.33,
-    "min_samples_leaf": 20
-  },
-  "n_configs": 36,
+  "n_configs_per_set": 36,
   "seed": 226,
-  "cv_log_loss_mean": 0.417858,
-  "cv_log_loss_std": 0.005432
+  "sets": {
+    "A": {
+      "model": "rf mf=0.2 leaf=10 [A]",
+      "params": {
+        "n_estimators": 500,
+        "max_features": 0.2,
+        "min_samples_leaf": 10
+      },
+      "cv_log_loss_mean": 0.41835,
+      "cv_log_loss_std": 0.004929
+    },
+    "B": {
+      "model": "rf mf=0.7 leaf=50 [B]",
+      "params": {
+        "n_estimators": 500,
+        "max_features": 0.7,
+        "min_samples_leaf": 50
+      },
+      "cv_log_loss_mean": 0.422152,
+      "cv_log_loss_std": 0.004341
+    }
+  }
 }
