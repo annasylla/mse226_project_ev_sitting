@@ -111,6 +111,8 @@ log-loss 0.4715 on these folds — the bar to clear.
 | Notebook | Model | Set A | Set B |
 |---|---|---|---|
 | `model_logistic.ipynb` | Ridge logistic + density × `urban_class` | 0.4351 | 0.4375 |
+| `model_tree.ipynb` | Single CART tree: grid over depth × leaf size, then cost-complexity pruning | 0.4420 | 0.4410 |
+| `model_random_forest.ipynb` | Random forest, 500 trees: grid over covariates per split × leaf size | 0.4184 | 0.4222 |
 | `model_xgboost.ipynb` | XGBoost, random search over 30 configurations per set | 0.4158 | 0.4193 |
 
 Mean CV log-loss over the 5 folds. Per-fold scores and chosen settings are in `results/`.
