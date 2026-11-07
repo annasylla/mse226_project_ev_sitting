@@ -144,9 +144,11 @@ are in `results/`.
 
 ## Figures
 
-`figures/` holds the key figures, copied from the saved notebook outputs by
-`python helpers/export_figures.py`. Rerun it after re-executing a notebook; the list of figures and the
-cell each one comes from is at the top of that script.
+`figures/` holds the key figures, numbered in report order. All but one are copied from the saved
+notebook outputs by `python helpers/export_figures.py`; rerun it after re-executing a notebook. The list
+of figures and the cell each one comes from is at the top of that script. The exception is figure 09,
+the model comparison table, which `python helpers/model_table.py` rebuilds from the per-fold scores in
+`results/`.
 
 | File | What it shows | From |
 |---|---|---|
@@ -158,13 +160,10 @@ cell each one comes from is at the top of that script.
 | `06_covariate_correlations.png` | Spearman correlation matrix, clustered | `data_exploration.ipynb` |
 | `07_missing_values_map.png` | Which tracts miss which variables, grouped by mechanism | `missing_values.ipynb` |
 | `08_model_comparison.png` | CV log-loss of every model on the same 5 folds | `model_random_forest.ipynb` |
-| `09_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
-| `10_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
-| `11_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
-
-`table_model_comparison.png` is the model comparison table for the report: log-loss, ROC AUC and PR AUC
-as mean (std) over the 5 folds, best in bold. `python helpers/model_table.py` rebuilds it from the
-per-fold scores in `results/`.
+| `09_model_comparison_table.png` | Table: log-loss, ROC AUC and PR AUC as mean (std) over the 5 folds, best in bold | `helpers/model_table.py` |
+| `10_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
+| `11_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
+| `12_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
 
 ## Data sources
 
