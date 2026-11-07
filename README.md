@@ -153,13 +153,14 @@ cell each one comes from is at the top of that script.
 | `01_tract_map.png` | Training tracts with and without a DC fast charger | `data_exploration.ipynb` |
 | `02_covariate_association.png` | Pearson and Spearman association of each covariate with the outcome | `data_exploration.ipynb` |
 | `03_charger_rate_by_decile.png` | Share of tracts with a charger by decile of each covariate | `data_exploration.ipynb` |
-| `04_density_vs_area.png` | Density vs tract area, and the charger rate by area within each urban class | `data_exploration.ipynb` |
-| `05_covariate_correlations.png` | Spearman correlation matrix, clustered | `data_exploration.ipynb` |
-| `06_missing_values_map.png` | Which tracts miss which variables, grouped by mechanism | `missing_values.ipynb` |
-| `07_model_comparison.png` | CV log-loss of every model on the same 5 folds | `model_random_forest.ipynb` |
-| `08_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
-| `09_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
-| `10_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
+| `04_charger_rate_by_category.png` | Share of tracts with a charger by `urban_class`, `sb535_dac`, `ruca_primary` and `region` | `data_exploration.ipynb` |
+| `05_density_vs_area.png` | Density vs tract area, and the charger rate by area within each urban class | `data_exploration.ipynb` |
+| `06_covariate_correlations.png` | Spearman correlation matrix, clustered | `data_exploration.ipynb` |
+| `07_missing_values_map.png` | Which tracts miss which variables, grouped by mechanism | `missing_values.ipynb` |
+| `08_model_comparison.png` | CV log-loss of every model on the same 5 folds | `model_random_forest.ipynb` |
+| `09_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
+| `10_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
+| `11_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
 
 ## Data sources
 
