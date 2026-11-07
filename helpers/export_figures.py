@@ -20,13 +20,14 @@ FIGURES = {
     "01_tract_map.png":                ("exploration/data_exploration.ipynb", "bd737a19", 0),
     "02_covariate_association.png":    ("exploration/data_exploration.ipynb", "75358a1b", 0),
     "03_charger_rate_by_decile.png":   ("exploration/data_exploration.ipynb", "1916b692", 0),
-    "04_density_vs_area.png":          ("exploration/data_exploration.ipynb", "9ecbd772", 0),
-    "05_covariate_correlations.png":   ("exploration/data_exploration.ipynb", "02a1ff7b", 1),
-    "06_missing_values_map.png":       ("exploration/missing_values.ipynb", "f315f1c1", 0),
-    "07_model_comparison.png":         ("models/model_random_forest.ipynb", "178db369", 0),
-    "08_calibration_xgboost.png":      ("models/model_xgboost.ipynb", "xgb13cell", 0),
-    "09_permutation_importance_rf.png": ("models/model_random_forest.ipynb", "c59abacf", 0),
-    "10_decision_tree_set_b.png":      ("models/model_tree.ipynb", "b1d6897f", 1),
+    "04_charger_rate_by_category.png": ("exploration/data_exploration.ipynb", "b7766361", 0),
+    "05_density_vs_area.png":          ("exploration/data_exploration.ipynb", "9ecbd772", 0),
+    "06_covariate_correlations.png":   ("exploration/data_exploration.ipynb", "02a1ff7b", 1),
+    "07_missing_values_map.png":       ("exploration/missing_values.ipynb", "f315f1c1", 0),
+    "08_model_comparison.png":         ("models/model_random_forest.ipynb", "178db369", 0),
+    "09_calibration_xgboost.png":      ("models/model_xgboost.ipynb", "xgb13cell", 0),
+    "10_permutation_importance_rf.png": ("models/model_random_forest.ipynb", "c59abacf", 0),
+    "11_decision_tree_set_b.png":      ("models/model_tree.ipynb", "b1d6897f", 1),
 }
 
 
