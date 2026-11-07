@@ -1,7 +1,7 @@
 """
 MS&E 226 project -- cross-validation folds for the development set.
 
-Run once, after split_dataset.py:  python folds.py
+Run once, after split_dataset.py:  python helpers/folds.py
 
 Writes data/processed/folds.csv, one row per development tract: GEOID -> fold.
 Every model, every feature set and the baseline read that one file, so all
@@ -33,8 +33,9 @@ import pandas as pd
 SEED = 226          # same seed as the train/test split
 K = 5
 OUTCOME = "has_dcfc"
-TRAIN_FILE = Path("data/processed/train.csv")
-FOLDS_FILE = Path("data/processed/folds.csv")
+ROOT = Path(__file__).resolve().parents[1]     # repo root, whatever folder this is run from
+TRAIN_FILE = ROOT / "data/processed/train.csv"
+FOLDS_FILE = ROOT / "data/processed/folds.csv"
 
 
 def assign_folds(train, k=K, seed=SEED):
@@ -86,7 +87,7 @@ def main():
            "folds": [{"fold": k, "n": int((fold == k).sum()),
                       "rate": round(float(train.loc[fold == k, OUTCOME].mean()), 6)}
                      for k in range(K)]}
-    Path("data/processed/folds_log.json").write_text(json.dumps(log, indent=2))
+    (ROOT / "data/processed/folds_log.json").write_text(json.dumps(log, indent=2))
     print(json.dumps(log, indent=2))
 
 

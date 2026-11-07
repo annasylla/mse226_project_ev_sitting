@@ -14,7 +14,7 @@ Setup:
   pip install geopandas pyogrio openpyxl requests
   export NREL_API_KEY=...        # required the first time (AFDC download)
   export CENSUS_API_KEY=...      # required the first time (ACS download)
-  python build_dataset.py
+  python data_processing/build_dataset.py
 
 Output:
   data/processed/ca_tracts_dataset.csv
@@ -38,8 +38,9 @@ import requests
 # =====================================================================================
 CRS_METERS = 3310          # California Albers projection, in meters: used for every distance
 
-RAW = Path("data/raw")
-OUT = Path("data/processed")
+ROOT = Path(__file__).resolve().parents[1]     # repo root, whatever folder this is run from
+RAW = ROOT / "data/raw"
+OUT = ROOT / "data/processed"
 
 FILES = {
     "ces": RAW / "calenviroscreen50.csv",                  # .csv or .xlsx

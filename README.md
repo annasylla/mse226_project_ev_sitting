@@ -3,6 +3,28 @@
 One row = one California census tract (2020 boundaries, 11-digit GEOID).
 Outcome `has_dcfc` = 1 if the tract contains at least one open, public DC fast charging station (AFDC).
 
+## Repository layout
+
+```text
+data/              raw downloads, the processed dataset, folds and imputation constants (holdout not tracked)
+data_processing/   build_dataset.py, split_dataset.py -- run once, in that order
+helpers/           evaluate.py, folds.py, impute.py -- shared code every notebook imports
+                   export_figures.py -- copies the key figures into figures/
+exploration/       data_exploration, subgroup_analysis, missing_values -- questions (b) to (e)
+models/            one notebook per model family
+results/           per-fold CV scores, searches and chosen settings written by the model notebooks
+figures/           the key figures, exported from the notebooks
+```
+
+Scripts and notebooks find the repo root themselves, so they run from any folder. A new notebook needs
+the same three lines at the top of its setup cell as the existing ones, before importing from `helpers/`:
+
+```python
+ROOT = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "helpers").is_dir())
+os.chdir(ROOT)
+sys.path.insert(0, str(ROOT / "helpers"))
+```
+
 ## Setup
 
 Requires Python 3.9 or later (geopandas 1.x).
@@ -22,21 +44,23 @@ On macOS, XGBoost also needs the OpenMP runtime: `brew install libomp`.
    `export NREL_API_KEY=...` ([signup](https://developer.nlr.gov/signup/)) and
    `export CENSUS_API_KEY=...` ([signup](https://api.census.gov/data/key_signup.html)).
    They are only needed on the first run: the downloads are then cached in `data/raw/`.
-3. Run `python build_dataset.py`. Output: `data/processed/ca_tracts_dataset.csv` and `data/processed/build_log.json`.
+3. Run `python data_processing/build_dataset.py`. Output: `data/processed/ca_tracts_dataset.csv` and `data/processed/build_log.json`.
 
 ACS, AFDC and OpenStreetMap substations are downloaded by the script on the first run and cached in `data/raw/`.
 These cached files and the processed dataset are committed, so a fresh clone can rebuild without API keys.
 
 ## Train / test split
 
-Run `python split_dataset.py` once, after the build: a random 80/20 split of the tracts (seed 226).
+Run `python data_processing/split_dataset.py` once, after the build: a random 80/20 split of the tracts (seed 226).
 Output: `data/processed/train.csv`, `data/holdout/test.csv` (not tracked by git) and `data/processed/split_log.json`.
 The same seed and dataset always give the same split, so a teammate can regenerate the identical test set.
 The script refuses to overwrite an existing test set.
 
 ## Data exploration
 
-`data_exploration.ipynb` reads `data/processed/train.csv` only (questions (b) and (c): associations with the outcome and correlations among covariates).
+All three notebooks are in `exploration/` and read `data/processed/train.csv` only.
+
+`data_exploration.ipynb` — questions (b) and (c): associations with the outcome and correlations among covariates.
 
 `subgroup_analysis.ipynb` — question (d): natural subgroups and how they differ.
 
@@ -44,7 +68,7 @@ The script refuses to overwrite an existing test set.
 
 ## Missing values
 
-`impute.py` holds the imputation. The fill values are the training-set medians of the seven incomplete
+`helpers/impute.py` holds the imputation. The fill values are the training-set medians of the seven incomplete
 columns, fit once in `missing_values.ipynb` and frozen in `data/processed/impute_params.json`.
 `median_hh_income` is filled from the tract's own county (state median as a fallback for counties with
 fewer than 10 real values); the other six use the state median. Part 2 applies them to the holdout
@@ -69,8 +93,8 @@ writes to disk or modifies the frame you pass it: the filled values are always a
 
 ## Cross-validation folds
 
-`folds.py` assigns each development tract to one of 5 folds, stratified on `has_dcfc`, seed 226. Run
-it once after `split_dataset.py`; it refuses to overwrite an existing `data/processed/folds.csv`,
+`helpers/folds.py` assigns each development tract to one of 5 folds, stratified on `has_dcfc`, seed 226.
+Run it once after `split_dataset.py` (`python helpers/folds.py`); it refuses to overwrite an existing `data/processed/folds.csv`,
 because re-carving the folds would make every result computed so far incomparable.
 
 Every model, every feature set and the baseline read that same file, so all comparisons use identical
@@ -86,7 +110,7 @@ Folds are matched on `GEOID`, not row order. The holdout has no folds.
 
 ## Evaluating a model
 
-`evaluate.py` scores every model the same way: the shared folds, `impute_fold` inside each fold, and
+`helpers/evaluate.py` scores every model the same way: the shared folds, `impute_fold` inside each fold, and
 the same metrics. A model is a function `(train_fold, valid_fold) -> P(has_dcfc = 1)` for the
 validation rows; `sklearn_model` wraps any scikit-learn classifier and one-hot encodes `urban_class`
 and `region` from the training fold.
@@ -115,7 +139,27 @@ log-loss 0.4715 on these folds — the bar to clear.
 | `model_random_forest.ipynb` | Random forest, 500 trees: grid over covariates per split × leaf size | 0.4184 | 0.4222 |
 | `model_xgboost.ipynb` | XGBoost, random search over 30 configurations per set | 0.4158 | 0.4193 |
 
-Mean CV log-loss over the 5 folds. Per-fold scores and chosen settings are in `results/`.
+Mean CV log-loss over the 5 folds. The notebooks are in `models/`; per-fold scores and chosen settings
+are in `results/`.
+
+## Figures
+
+`figures/` holds the key figures, copied from the saved notebook outputs by
+`python helpers/export_figures.py`. Rerun it after re-executing a notebook; the list of figures and the
+cell each one comes from is at the top of that script.
+
+| File | What it shows | From |
+|---|---|---|
+| `01_tract_map.png` | Training tracts with and without a DC fast charger | `data_exploration.ipynb` |
+| `02_covariate_association.png` | Pearson and Spearman association of each covariate with the outcome | `data_exploration.ipynb` |
+| `03_charger_rate_by_decile.png` | Share of tracts with a charger by decile of each covariate | `data_exploration.ipynb` |
+| `04_density_vs_area.png` | Density vs tract area, and the charger rate by area within each urban class | `data_exploration.ipynb` |
+| `05_covariate_correlations.png` | Spearman correlation matrix, clustered | `data_exploration.ipynb` |
+| `06_missing_values_map.png` | Which tracts miss which variables, grouped by mechanism | `missing_values.ipynb` |
+| `07_model_comparison.png` | CV log-loss of every model on the same 5 folds | `model_random_forest.ipynb` |
+| `08_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
+| `09_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
+| `10_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
 
 ## Data sources
 
