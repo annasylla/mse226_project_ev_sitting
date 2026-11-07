@@ -25,9 +25,10 @@ FIGURES = {
     "06_covariate_correlations.png":   ("exploration/data_exploration.ipynb", "02a1ff7b", 1),
     "07_missing_values_map.png":       ("exploration/missing_values.ipynb", "f315f1c1", 0),
     "08_model_comparison.png":         ("models/model_random_forest.ipynb", "178db369", 0),
-    "09_calibration_xgboost.png":      ("models/model_xgboost.ipynb", "xgb13cell", 0),
-    "10_permutation_importance_rf.png": ("models/model_random_forest.ipynb", "c59abacf", 0),
-    "11_decision_tree_set_b.png":      ("models/model_tree.ipynb", "b1d6897f", 1),
+    # 09_model_comparison_table.png is not a notebook output: helpers/model_table.py draws it.
+    "10_calibration_xgboost.png":      ("models/model_xgboost.ipynb", "xgb13cell", 0),
+    "11_permutation_importance_rf.png": ("models/model_random_forest.ipynb", "c59abacf", 0),
+    "12_decision_tree_set_b.png":      ("models/model_tree.ipynb", "b1d6897f", 1),
 }
 
 

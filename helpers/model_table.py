@@ -3,7 +3,7 @@ MS&E 226 project -- the model comparison table for the report, as an image.
 
 Run after any model's results change:  python helpers/model_table.py
 
-Writes figures/table_model_comparison.png: one row per model and feature set, each cell "mean (std)"
+Writes figures/09_model_comparison_table.png: one row per model and feature set, each cell "mean (std)"
 across the 5 shared folds, the best value in each column in bold. Only the three metrics the report
 uses: log-loss (primary), ROC AUC and PR AUC. Brier ranks the models exactly like log-loss, and
 accuracy barely moves off the base rate's 0.82.
@@ -24,7 +24,7 @@ from evaluate import FEATURE_SETS
 
 ROOT = Path(__file__).resolve().parents[1]     # repo root, whatever folder this is run from
 RESULTS = ROOT / "results"
-OUT = ROOT / "figures/table_model_comparison.png"
+OUT = ROOT / "figures/09_model_comparison_table.png"
 
 # column header -> metric in the per-fold files, whether lower is better, and decimals shown. Log-loss
 # keeps 3: the models differ by 0.003 to 0.02, so 2 would show the top four as one number.
