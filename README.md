@@ -162,6 +162,10 @@ cell each one comes from is at the top of that script.
 | `10_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
 | `11_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
 
+`table_model_comparison.png` is the model comparison table for the report: log-loss, ROC AUC and PR AUC
+as mean (std) over the 5 folds, best in bold. `python helpers/model_table.py` rebuilds it from the
+per-fold scores in `results/`.
+
 ## Data sources
 
 | # | Source | File in `data/raw/` | Download | Variables |
