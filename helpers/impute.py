@@ -32,7 +32,8 @@ from pathlib import Path
 
 import pandas as pd
 
-PARAMS_FILE = Path("data/processed/impute_params.json")
+ROOT = Path(__file__).resolve().parents[1]     # repo root, whatever folder this is run from
+PARAMS_FILE = ROOT / "data/processed/impute_params.json"
 
 # The seven columns that carry missing values in train. Listed explicitly rather than
 # detected at run time: a column that is complete in train but missing in the holdout
