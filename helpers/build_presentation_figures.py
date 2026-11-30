@@ -74,7 +74,9 @@ def inference_fits():
         return sm.add_constant(X, has_constant="add")
 
     Xa, Xb = prep(Xa), prep(Xb)
-    out = (sm.Logit(a[OUTCOME], Xa).fit(disp=0), sm.Logit(b[OUTCOME], Xb).fit(disp=0), Xa, Xb, a, b)
+    # Robust (sandwich, HC0) standard errors, matching inference_logistic.ipynb.
+    out = (sm.Logit(a[OUTCOME], Xa).fit(disp=0, cov_type="HC0"),
+           sm.Logit(b[OUTCOME], Xb).fit(disp=0, cov_type="HC0"), Xa, Xb, a, b)
     _CACHE["fits"] = out
     return out
 
@@ -324,8 +326,8 @@ def fig_f():
     ax.grid(axis="y", visible=False)
     title(ax, "3. Adjusted: 17% lower odds", size=16)
     fig.text(0.5, -0.09, "Adjusted for density, highway distance, housing type and income.   "
-             "p = 0.028 — our weakest significant result.\nSurvives a Benjamini-Hochberg "
-             "correction (0.038); does not survive Bonferroni (0.42).",
+             "p = 0.030 with robust SEs — one of our weakest significant results.\nSurvives a "
+             "Benjamini-Hochberg correction (0.040); does not survive Bonferroni (0.48).",
              ha="center", fontsize=13, color=ORANGE, linespacing=1.5)
     fig.subplots_adjust(wspace=0.52)
     save(fig, OUT / "f_dac_cancellation.png")
