@@ -5,7 +5,7 @@ Slide figures are built separately from the report figures in figures/: they nee
 them and far larger type, and the report's figures are already fixed by the submitted Part 1.
 Nothing here touches the notebooks.
 
-    from slide_style import apply_style, BG, INK, BLUE, ORANGE, GREEN, GREY, title
+    from presentation_style import apply_style, BG, INK, BLUE, ORANGE, GREEN, GREY, title
 """
 import matplotlib as mpl
 import matplotlib.pyplot as plt

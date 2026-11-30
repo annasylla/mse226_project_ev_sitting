@@ -1,7 +1,7 @@
 """
 MS&E 226 -- build the oral-presentation figures into figures/presentation/.
 
-Run from anywhere:  python helpers/build_slide_figures.py [fig_a fig_c ...]
+Run from anywhere:  python helpers/build_presentation_figures.py [fig_a fig_c ...]
 With no arguments it builds all of them.
 
 Separate from helpers/export_figures.py on purpose: that one lifts the report's figures out of
@@ -24,7 +24,8 @@ sys.path.insert(0, str(ROOT / "helpers"))
 
 from evaluate import FEATURE_SETS, OUTCOME, design_matrices
 from impute import apply_imputer, load_params
-from slide_style import BG, BLUE, FAINT, GREEN, GREY, INK, ORANGE, TITLE_FONT, apply_style, save, title
+from presentation_style import (BG, BLUE, FAINT, GREEN, GREY, INK, ORANGE, TITLE_FONT,
+                                apply_style, save, title)
 
 OUT = ROOT / "figures" / "presentation"
 LOG_COLS = ["pop_density_km2", "housing_density_km2", "land_km2", "diesel_pm", "zero_vehicle_share",
