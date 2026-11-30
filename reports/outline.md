@@ -148,8 +148,9 @@ Why the simple view missed it: DAC tracts are denser (which goes with fewer char
 to highways (which goes with more). The two cancel out. Only when you account for both does the
 gap appear.
 
-**Be honest:** this is our weakest significant result (p = 0.028), and it does not survive a
-multiple-testing correction.
+**Be honest:** this is one of our weakest significant results (p = 0.030 with robust standard
+errors). It survives a Benjamini-Hochberg correction (adjusted p = 0.040) but not a Bonferroni one
+(0.48), so it is suggestive rather than settled.
 
 ### 4c. What's ambiguous — say this explicitly, the rubric rewards it
 
@@ -253,6 +254,7 @@ literacy, but they shouldn't eat presentation time.
 
 ## Still to finish before this is final
 
-- Part 2 (c) bootstrap confidence intervals
-- Part 2 (d) multiple-testing correction — will likely remove the DAC result's significance
+- ~~Part 2 (c) bootstrap confidence intervals~~ — done (`inference/inference_bootstrap.ipynb`)
+- ~~Part 2 (d) multiple-testing correction~~ — done; the DAC result survives BH, not Bonferroni.
+  Needs re-running on the robust p-values, which barely changes it.
 - Part 2 (e) post-selection inference write-up
