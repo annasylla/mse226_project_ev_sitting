@@ -144,11 +144,12 @@ are in `results/`.
 
 ## Figures
 
-`figures/` holds the key figures, numbered in report order. All but one are copied from the saved
+`figures/` holds the key figures, numbered in report order. All but two are copied from the saved
 notebook outputs by `python helpers/export_figures.py`; rerun it after re-executing a notebook. The list
-of figures and the cell each one comes from is at the top of that script. The exception is figure 09,
-the model comparison table, which `python helpers/model_table.py` rebuilds from the per-fold scores in
-`results/`.
+of figures and the cell each one comes from is at the top of that script. The exceptions are the two
+tables: figure 09, the model comparison, which `python helpers/model_table.py` rebuilds from the
+per-fold scores in `results/`, and figure 13, the holdout evaluation, which `python helpers/test_table.py`
+rebuilds from `results/test_scores.csv` and the same per-fold scores.
 
 | File | What it shows | From |
 |---|---|---|
@@ -164,6 +165,7 @@ the model comparison table, which `python helpers/model_table.py` rebuilds from 
 | `10_calibration_xgboost.png` | Calibration and predicted-probability spread, tuned XGBoost | `model_xgboost.ipynb` |
 | `11_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
 | `12_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
+| `13_test_evaluation_table.png` | Table: XGBoost (Set A) and the base rate, Part 1 cross-validation vs the holdout | `helpers/test_table.py` |
 
 ## Data sources
 
