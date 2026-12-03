@@ -197,6 +197,83 @@ def fig_c():
     save(fig, OUT / "c_performance.png")
 
 
+def fig_c2():
+    """Slide 4, for the stakeholder -- fig_c without the jargon. Left: the four Set A models in plain
+    words (technical name underneath), scored as % lower log loss than the baseline. Right: the
+    share of tracts with a charger among the model's top 10%, against all tracts, on the
+    development tracts (out of fold) and on the holdout -- from results/tract_predictions.csv."""
+    comp = pd.read_csv("results/model_comparison.csv")
+    base = comp.loc[comp["model"] == "Base rate", "log_loss_mean"].iloc[0]
+    plain = {"XGBoost": "Decision trees that fix\neach other's mistakes",
+             "Random forest": "500 decision trees,\naveraged",       # equal weights: a mean, not a vote
+             "Ridge logistic + interaction": "A weighted score",
+             "Single tree": "One decision tree"}
+    # technical name in small grey type; none for the single tree, whose plain name already is one
+    tech = {"XGBoost": "gradient boosting (XGBoost)", "Random forest": "random forest",
+            "Ridge logistic + interaction": "logistic regression", "Single tree": ""}
+    guess = 1 - comp.loc[comp["model"] == "Base rate", "accuracy_mean"].iloc[0]     # the 18% everyone gets
+    # The reference sits at the bottom at 0%, so the gains read as distances from it.
+    plain["Base rate"], tech["Base rate"] = f"Guessing {guess:.0%}\nfor every tract", "the reference"
+    rows = pd.concat([comp[comp["model"] == "Base rate"], comp[comp["set"] == "A"]])
+    rows = (rows.assign(gain=lambda d: 1 - d["log_loss_mean"] / base)
+            .sort_values("gain").reset_index(drop=True))          # best at the top of the chart
+
+    pred = pd.read_csv("results/tract_predictions.csv")
+    groups = []
+    for sample, label in (("development", "Development\n({:,} tracts)"), ("holdout", "Holdout\n({:,} unseen tracts)")):
+        g = pred[pred["sample"] == sample]
+        label = label.format(len(g))
+        top = g[g["p_charger"] >= g["p_charger"].quantile(0.9)]
+        groups.append((label, g[OUTCOME].mean(), top[OUTCOME].mean()))
+
+    fig, (ax, ax2) = plt.subplots(1, 2, figsize=(14, 6.2), gridspec_kw={"width_ratios": [1.45, 1.0]})
+
+    # Left: how much better than the baseline, in plain words.
+    y = np.arange(len(rows))
+    best = rows["gain"].idxmax()
+    ax.barh(y, rows["gain"], height=0.56, color=[BLUE if i == best else "#9db7cf" for i in rows.index])
+    for yi, (m, g) in enumerate(zip(rows["model"], rows["gain"])):
+        # The reference has no bar (a stub at 0% read as a tiny score): just its 0%.
+        ax.text(g + 0.003, yi, f"{g:.0%}", va="center", fontsize=17, color=INK, fontfamily=TITLE_FONT)
+        # Plain name with the technical name tucked under it, the pair centred on the bar. Heights in
+        # row units, measured for this figure size: a 15 pt line ~0.25, an 11.5 pt line ~0.17.
+        n_lines = plain[m].count("\n") + 1
+        block = n_lines * 0.25 + (0.20 if tech[m] else 0)
+        y_top = yi + block / 2
+        ax.text(-0.006, y_top, plain[m], va="top", ha="right", fontsize=15, color=INK, linespacing=1.15)
+        ax.text(-0.006, y_top - n_lines * 0.25 - 0.03, tech[m], va="top", ha="right", fontsize=11.5,
+                color="#8a8d8f")
+    ax.set_yticks([])
+    ax.set_xlim(0, rows["gain"].max() * 1.22)
+    ax.xaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.set_xlabel("% lower log loss than guessing")     # the reference row says what "guessing" is
+    ax.grid(axis="y", visible=False)
+    ax.spines["left"].set_visible(False)
+    title(ax, "All four approaches beat guessing", pad=18)
+
+    # Right: what the ranking is worth, and that it holds on unseen tracts.
+    x = np.arange(len(groups))
+    wbar = 0.36
+    for k, (label, all_rate, top_rate) in enumerate(groups):
+        ax2.bar(k - wbar/2, all_rate, wbar, color=GREY)
+        ax2.bar(k + wbar/2, top_rate, wbar, color=GREEN)
+        ax2.text(k - wbar/2, all_rate + 0.012, f"{all_rate:.0%}", ha="center", fontsize=15, color=INK)
+        ax2.text(k + wbar/2, top_rate + 0.012, f"{top_rate:.0%}", ha="center", fontsize=17, color=INK,
+                 fontfamily=TITLE_FONT)
+    ax2.set_xticks(x, [g[0] for g in groups], fontsize=13.5)
+    ax2.set_ylim(0, max(g[2] for g in groups) * 1.25)
+    ax2.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax2.set_ylabel("share of tracts with a fast charger")
+    ax2.grid(axis="x", visible=False)
+    ax2.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=GREY), plt.Rectangle((0, 0), 1, 1, color=GREEN)],
+               labels=["all tracts", "model's top 10%"], loc="upper left", fontsize=13.5, ncol=2,
+               handlelength=1.1, columnspacing=1.2)
+    title(ax2, "Its top picks are where chargers are", pad=18)
+
+    fig.subplots_adjust(wspace=0.30, left=0.20)
+    save(fig, OUT / "c2_performance_plain.png")
+
+
 # ---------------------------------------------------------------- D. effect sizes
 
 def fig_d():
@@ -567,7 +644,7 @@ def fig_j():
     save(fig, OUT / "j_limitations.png")
 
 
-FIGURES = {"fig_a": fig_a, "fig_b": fig_b, "fig_c": fig_c, "fig_d": fig_d,
+FIGURES = {"fig_a": fig_a, "fig_b": fig_b, "fig_c": fig_c, "fig_c2": fig_c2, "fig_d": fig_d,
            "fig_e": fig_e, "fig_f": fig_f, "fig_g": fig_g, "fig_h": fig_h, "fig_i": fig_i,
            "fig_j": fig_j}
 
