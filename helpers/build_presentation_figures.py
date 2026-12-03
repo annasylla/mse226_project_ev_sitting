@@ -268,7 +268,7 @@ def fig_c2():
     ax2.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=GREY), plt.Rectangle((0, 0), 1, 1, color=GREEN)],
                labels=["all tracts", "model's top 10%"], loc="upper left", fontsize=13.5, ncol=2,
                handlelength=1.1, columnspacing=1.2)
-    title(ax2, "Its top picks are where chargers are", pad=18)
+    title(ax2, "The best model's top picks are where chargers are", pad=18)
 
     fig.subplots_adjust(wspace=0.30, left=0.20)
     save(fig, OUT / "c2_performance_plain.png")
