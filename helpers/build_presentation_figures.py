@@ -86,10 +86,10 @@ def inference_fits():
 def fig_a():
     """Slide 2 -- the decision framing. Conceptual, nothing computed."""
     cells = [  # (col, row, heading, body, highlighted)
-        (0, 1, "Market working", "The market already built here.\nNo subsidy needed.", False),
-        (1, 1, "Corridor outlier", "Built despite weak fundamentals.\nWorth understanding.", False),
-        (0, 0, "Market failure", "Fundamentals support a charger,\nbut none exists.", True),
-        (1, 0, "Structurally unserved", "Weak fundamentals and no charger.\nSubsidy may not be enough.", False),
+        (0, 1, "Already served", "Good siting conditions,\nand a charger exists.", False),
+        (1, 1, "Unexpected site", "A charger despite weak\ndemand and infrastructure.", False),
+        (0, 0, "Coverage gap", "Good siting conditions,\nbut no charger yet.", True),
+        (1, 0, "Hard to serve", "Weak demand and infrastructure.\nA charger alone may not help.", False),
     ]
     fig, ax = plt.subplots(figsize=(11, 6.2))
     w, h, gap = 1.0, 0.72, 0.06
@@ -107,8 +107,8 @@ def fig_a():
             ax.text(x + w/2, y + h*0.11, "F U N D   H E R E", ha="center", va="center",
                     fontsize=12, color=BG, fontweight="bold")
 
-    ax.text(w/2, 2*h + 2*gap - 0.02, "Model says LIKELY", ha="center", fontsize=16, color=INK)
-    ax.text(w + gap + w/2, 2*h + 2*gap - 0.02, "Model says UNLIKELY", ha="center", fontsize=16, color=INK)
+    ax.text(w/2, 2*h + 2*gap - 0.02, "Looks like charger tracts", ha="center", fontsize=16, color=INK)
+    ax.text(w + gap + w/2, 2*h + 2*gap - 0.02, "Doesn't look like charger tracts", ha="center", fontsize=16, color=INK)
     ax.text(-0.09, h + gap + h/2, "Has a\ncharger", ha="right", va="center", fontsize=16,
             color=INK, linespacing=1.4)
     ax.text(-0.09, h/2, "No\ncharger", ha="right", va="center", fontsize=16, color=INK, linespacing=1.4)
@@ -116,6 +116,10 @@ def fig_a():
     ax.set_xlim(-0.5, 2*w + gap + 0.05)
     ax.set_ylim(-0.12, 2*h + 2*gap + 0.22)
     ax.axis("off")
+    fig.text(0.5, 0.0, "Siting conditions = local demand and infrastructure (traffic, highway access, "
+             "housing mix, density).\nAssumption: tracts that resemble today's charger tracts are "
+             "good places for a charger.", ha="center", va="top", fontsize=12.5, color=INK,
+             linespacing=1.5)
     title(fig, "The deliverable is the gap, not the prediction", size=21, x=0.5, y=1.0, ha="center")
     save(fig, OUT / "a_decision_matrix.png")
 
