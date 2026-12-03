@@ -1,0 +1,478 @@
+GEOID,county_name,p_charger,sample
+06081610302,San Mateo,0.7567,holdout
+06075980900,San Francisco,0.7433,development
+06111006102,Ventura,0.7363,development
+06023001102,Humboldt,0.7241,development
+06057000602,Nevada,0.7223,development
+06085509102,Santa Clara,0.7132,holdout
+06067007413,Sacramento,0.7075,development
+06089010703,Shasta,0.707,development
+06065042209,Riverside,0.6975,holdout
+06071000115,San Bernardino,0.6963,development
+06067005205,Sacramento,0.6954,holdout
+06057000601,Nevada,0.6952,holdout
+06085504322,Santa Clara,0.6899,development
+06103000702,Tehama,0.6812,development
+06037900704,Los Angeles,0.6786,development
+06001981900,Alameda,0.6759,development
+06071009502,San Bernardino,0.666,development
+06065040503,Riverside,0.6643,development
+06023001002,Humboldt,0.6642,holdout
+06073021900,San Diego,0.6633,development
+06083003001,Santa Barbara,0.654,development
+06041106001,Marin,0.652,holdout
+06065045233,Riverside,0.6502,holdout
+06065046501,Riverside,0.6442,holdout
+06097152702,Sonoma,0.6372,development
+06037980015,Los Angeles,0.6336,development
+06083001704,Santa Barbara,0.6287,development
+06095251901,Solano,0.6268,development
+06037543305,Los Angeles,0.6193,development
+06075017903,San Francisco,0.6182,development
+06113011301,Yolo,0.6166,holdout
+06085500800,Santa Clara,0.6139,holdout
+06081610202,San Mateo,0.6108,development
+06077003215,San Joaquin,0.6103,development
+06037920042,Los Angeles,0.6098,development
+06085512310,Santa Clara,0.6094,development
+06097152402,Sonoma,0.6076,holdout
+06095250801,Solano,0.6071,development
+06013378000,Contra Costa,0.6017,development
+06007000300,Butte,0.5994,development
+06037980025,Los Angeles,0.5975,holdout
+06073005602,San Diego,0.5968,development
+06083002933,Santa Barbara,0.5966,development
+06041112100,Marin,0.5959,development
+06053014301,Monterey,0.5954,holdout
+06073020313,San Diego,0.5943,holdout
+06037602513,Los Angeles,0.5941,development
+06073012502,San Diego,0.5893,holdout
+06059099502,Orange,0.5891,development
+06115040302,Yuba,0.5891,development
+06085504318,Santa Clara,0.5843,holdout
+06065044505,Riverside,0.5835,holdout
+06011000100,Colusa,0.5829,development
+06019004205,Fresno,0.5806,development
+06073003207,San Diego,0.5797,development
+06013355202,Contra Costa,0.5762,development
+06007002500,Butte,0.5747,holdout
+06097151405,Sonoma,0.5736,development
+06053011305,Monterey,0.5708,development
+06053014108,Monterey,0.57,holdout
+06059076104,Orange,0.5683,development
+06013358000,Contra Costa,0.5679,holdout
+06029000400,Kern,0.5679,development
+06111002302,Ventura,0.5678,development
+06037910405,Los Angeles,0.5665,development
+06085512058,Santa Clara,0.5664,development
+06079010903,San Luis Obispo,0.5624,development
+06073017056,San Diego,0.5622,development
+06095252313,Solano,0.5611,holdout
+06059052439,Orange,0.5583,holdout
+06065050901,Riverside,0.5556,holdout
+06073012600,San Diego,0.5541,development
+06073017601,San Diego,0.554,development
+06033000402,Lake,0.5535,development
+06001451401,Alameda,0.5526,holdout
+06059021924,Orange,0.5522,development
+06067007504,Sacramento,0.5522,development
+06073017801,San Diego,0.5521,development
+06059052532,Orange,0.5516,development
+06081600100,San Mateo,0.5509,development
+06071007303,San Bernardino,0.5497,holdout
+06095253108,Solano,0.5465,development
+06013306002,Contra Costa,0.5457,development
+06037980009,Los Angeles,0.5427,development
+06067005201,Sacramento,0.5424,development
+06007000700,Butte,0.5407,development
+06073008371,San Diego,0.54,development
+06065041910,Riverside,0.5398,development
+06017030711,El Dorado,0.5395,development
+06079011704,San Luis Obispo,0.539,development
+06071001312,San Bernardino,0.5382,development
+06083001604,Santa Barbara,0.5377,holdout
+06037292001,Los Angeles,0.5376,development
+06067008513,Sacramento,0.5369,development
+06047001005,Merced,0.5359,development
+06085506503,Santa Clara,0.534,development
+06013339003,Contra Costa,0.5339,holdout
+06031000405,Kings,0.5325,development
+06019001500,Fresno,0.5316,development
+06073010109,San Diego,0.5315,development
+06067007501,Sacramento,0.5307,development
+06059074403,Orange,0.5302,development
+06071007306,San Bernardino,0.5293,development
+06001440301,Alameda,0.5275,development
+06067009006,Sacramento,0.5266,development
+06065030200,Riverside,0.5266,development
+06013357000,Contra Costa,0.5245,holdout
+06101050101,Sutter,0.5227,development
+06075022600,San Francisco,0.522,development
+06037106510,Los Angeles,0.5213,development
+06053010804,Monterey,0.521,holdout
+06007000401,Butte,0.5209,development
+06037900703,Los Angeles,0.5206,development
+06061021901,Placer,0.5202,holdout
+06037920303,Los Angeles,0.5192,development
+06073016619,San Diego,0.5173,development
+06059062622,Orange,0.5168,development
+06071000121,San Bernardino,0.5152,holdout
+06047000903,Merced,0.5147,development
+06019004504,Fresno,0.5144,development
+06073000400,San Diego,0.5135,development
+06111005205,Ventura,0.5133,development
+06041112202,Marin,0.5117,holdout
+06013320001,Contra Costa,0.5111,holdout
+06055200802,Napa,0.5101,development
+06059001506,Orange,0.5072,holdout
+06029003812,Kern,0.5061,development
+06065042206,Riverside,0.5055,development
+06071002609,San Bernardino,0.5047,development
+06077005214,San Joaquin,0.5037,development
+06037262200,Los Angeles,0.5037,development
+06073009505,San Diego,0.5016,development
+06017031505,El Dorado,0.5011,development
+06071007107,San Bernardino,0.5003,development
+06031980000,Kings,0.5,development
+06067008131,Sacramento,0.4991,development
+06067009503,Sacramento,0.4989,holdout
+06001438203,Alameda,0.4988,development
+06029003215,Kern,0.4982,development
+06115040400,Yuba,0.4981,development
+06085513000,Santa Clara,0.4977,development
+06077005001,San Joaquin,0.4969,holdout
+06067008508,Sacramento,0.4968,development
+06099003700,Stanislaus,0.4968,development
+06017031100,El Dorado,0.4964,development
+06065044904,Riverside,0.496,development
+06073009400,San Diego,0.4959,development
+06059042320,Orange,0.4952,holdout
+06111002500,Ventura,0.4945,development
+06017031601,El Dorado,0.4945,development
+06013380001,Contra Costa,0.4935,development
+06077005138,San Joaquin,0.4915,holdout
+06053000400,Monterey,0.4906,development
+06067006101,Sacramento,0.4888,development
+06037504200,Los Angeles,0.4886,holdout
+06087121300,Santa Cruz,0.4886,development
+06111005601,Ventura,0.4884,development
+06013320004,Contra Costa,0.4874,holdout
+06037403500,Los Angeles,0.4874,development
+06111004305,Ventura,0.4873,holdout
+06059062614,Orange,0.4853,development
+06073003401,San Diego,0.4835,development
+06037910401,Los Angeles,0.4831,development
+06065043006,Riverside,0.4826,development
+06037980005,Los Angeles,0.4822,development
+06037408402,Los Angeles,0.4819,holdout
+06001451104,Alameda,0.4805,development
+06041105001,Marin,0.4802,development
+06037137501,Los Angeles,0.4786,development
+06085511608,Santa Clara,0.4783,development
+06113010602,Yolo,0.4772,development
+06037301601,Los Angeles,0.4765,development
+06113010800,Yolo,0.4759,holdout
+06037532304,Los Angeles,0.4758,development
+06071008713,San Bernardino,0.4758,holdout
+06037401311,Los Angeles,0.4747,development
+06059062649,Orange,0.4747,development
+06085503121,Santa Clara,0.4746,development
+06029005408,Kern,0.4737,development
+06099001400,Stanislaus,0.4719,development
+06001444303,Alameda,0.469,development
+06033000300,Lake,0.4689,development
+06037402200,Los Angeles,0.4685,development
+06073011300,San Diego,0.4684,development
+06097151403,Sonoma,0.4679,holdout
+06021010402,Glenn,0.4669,development
+06051000101,Mono,0.466,holdout
+06095252102,Solano,0.4658,holdout
+06073009502,San Diego,0.4658,development
+06059063603,Orange,0.4656,holdout
+06111008502,Ventura,0.4656,development
+06085505007,Santa Clara,0.4656,development
+06071001803,San Bernardino,0.4652,development
+06085502604,Santa Clara,0.4651,development
+06073008324,San Diego,0.4642,development
+06111005906,Ventura,0.4642,holdout
+06059062637,Orange,0.4641,development
+06083000805,Santa Barbara,0.4638,development
+06007002100,Butte,0.4637,development
+06073008503,San Diego,0.4635,development
+06067007103,Sacramento,0.4635,development
+06089011300,Shasta,0.4622,development
+06001406100,Alameda,0.4612,development
+06085512402,Santa Clara,0.461,development
+06073008327,San Diego,0.4606,development
+06013369001,Contra Costa,0.4606,development
+06019003809,Fresno,0.4605,holdout
+06073017605,San Diego,0.4602,development
+06083001206,Santa Barbara,0.4601,development
+06031000500,Kings,0.46,development
+06073017022,San Diego,0.4594,development
+06085509108,Santa Clara,0.4583,development
+06085501902,Santa Clara,0.4581,development
+06017031602,El Dorado,0.4578,holdout
+06071002111,San Bernardino,0.4576,development
+06083001706,Santa Barbara,0.4575,holdout
+06073008380,San Diego,0.4568,development
+06079011101,San Luis Obispo,0.4561,holdout
+06073008359,San Diego,0.4558,development
+06031000402,Kings,0.4557,development
+06029001801,Kern,0.455,development
+06065042801,Riverside,0.4547,holdout
+06065042212,Riverside,0.4544,development
+06001406000,Alameda,0.454,development
+06085500200,Santa Clara,0.4539,development
+06035040303,Lassen,0.4532,holdout
+06013340001,Contra Costa,0.4526,development
+06113010610,Yolo,0.4521,development
+06029004802,Kern,0.4521,development
+06073008360,San Diego,0.4516,holdout
+06061020908,Placer,0.4509,development
+06073018616,San Diego,0.4508,holdout
+06001401300,Alameda,0.4508,development
+06073007800,San Diego,0.4494,holdout
+06085503122,Santa Clara,0.4493,holdout
+06065045303,Riverside,0.449,development
+06065050302,Riverside,0.4485,development
+06047001301,Merced,0.4483,holdout
+06085509304,Santa Clara,0.4483,development
+06037980034,Los Angeles,0.4482,development
+06065042300,Riverside,0.4481,development
+06073008373,San Diego,0.4478,development
+06075060400,San Francisco,0.4476,development
+06097152100,Sonoma,0.4473,development
+06103001101,Tehama,0.4471,development
+06085500100,Santa Clara,0.4464,development
+06029005203,Kern,0.446,development
+06073017813,San Diego,0.4458,holdout
+06037980018,Los Angeles,0.4453,holdout
+06059063004,Orange,0.4452,development
+06013307205,Contra Costa,0.4451,development
+06081608900,San Mateo,0.4445,development
+06083000101,Santa Barbara,0.4441,development
+06037400403,Los Angeles,0.4441,development
+06073019702,San Diego,0.4439,development
+06109004102,Tuolumne,0.4439,development
+06041108201,Marin,0.4429,development
+06095251802,Solano,0.4425,development
+06097153809,Sonoma,0.4424,development
+06019005202,Fresno,0.4423,development
+06095252802,Solano,0.4412,development
+06037920041,Los Angeles,0.441,development
+06073021600,San Diego,0.4409,holdout
+06037980024,Los Angeles,0.4406,development
+06089010100,Shasta,0.4403,development
+06037300800,Los Angeles,0.44,development
+06013392201,Contra Costa,0.4396,holdout
+06037188100,Los Angeles,0.4391,holdout
+06071012106,San Bernardino,0.439,development
+06059063908,Orange,0.4377,development
+06047002601,Merced,0.4374,holdout
+06073014400,San Diego,0.4373,development
+06001982000,Alameda,0.4365,holdout
+06037181000,Los Angeles,0.4346,development
+06045011300,Mendocino,0.4343,development
+06073009201,San Diego,0.4325,development
+06073017811,San Diego,0.4317,development
+06085506203,Santa Clara,0.4313,development
+06053011204,Monterey,0.4309,development
+06095253402,Solano,0.4308,development
+06013338204,Contra Costa,0.4303,development
+06025012400,Imperial,0.43,development
+06037702300,Los Angeles,0.4293,development
+06071010413,San Bernardino,0.429,development
+06037206050,Los Angeles,0.4289,development
+06067004006,Sacramento,0.4288,development
+06097153904,Sonoma,0.4278,development
+06111007612,Ventura,0.4269,development
+06023000100,Humboldt,0.4268,development
+06095253300,Solano,0.4267,development
+06013355201,Contra Costa,0.4261,development
+06061020711,Placer,0.4254,development
+06075033201,San Francisco,0.424,development
+06073017071,San Diego,0.4234,development
+06065043822,Riverside,0.4233,development
+06093001002,Siskiyou,0.4232,holdout
+06037401101,Los Angeles,0.4229,development
+06073020404,San Diego,0.4228,holdout
+06037113211,Los Angeles,0.4228,development
+06001437200,Alameda,0.4228,holdout
+06037651101,Los Angeles,0.4204,development
+06037189703,Los Angeles,0.4201,development
+06037187102,Los Angeles,0.42,development
+06059052437,Orange,0.4196,development
+06073009510,San Diego,0.4192,development
+06097151406,Sonoma,0.4192,development
+06059011000,Orange,0.4192,holdout
+06013356001,Contra Costa,0.4187,development
+06065041602,Riverside,0.4187,development
+06073008701,San Diego,0.4183,development
+06079012503,San Luis Obispo,0.418,holdout
+06071009800,San Bernardino,0.4178,development
+06013349000,Contra Costa,0.4173,development
+06073005000,San Diego,0.4173,development
+06067002200,Sacramento,0.4171,development
+06083001601,Santa Barbara,0.417,development
+06065041809,Riverside,0.4162,holdout
+06071010402,San Bernardino,0.4161,holdout
+06037106604,Los Angeles,0.4158,development
+06099001500,Stanislaus,0.4153,development
+06073017039,San Diego,0.4152,development
+06073008501,San Diego,0.4149,development
+06059062657,Orange,0.4142,development
+06061022400,Placer,0.4142,holdout
+06037403316,Los Angeles,0.4139,development
+06053014800,Monterey,0.4138,holdout
+06037543501,Los Angeles,0.4138,development
+06079012406,San Luis Obispo,0.4138,development
+06105000500,Trinity,0.4136,development
+06037103201,Los Angeles,0.4127,development
+06037463700,Los Angeles,0.4127,development
+06061021129,Placer,0.4123,development
+06083002934,Santa Barbara,0.4121,holdout
+06047001003,Merced,0.4109,development
+06073017701,San Diego,0.4107,development
+06085503127,Santa Clara,0.4105,development
+06037404402,Los Angeles,0.4092,development
+06037139600,Los Angeles,0.409,development
+06041109001,Marin,0.4084,development
+06073017502,San Diego,0.4068,development
+06001435400,Alameda,0.4067,development
+06037920312,Los Angeles,0.4062,development
+06055201003,Napa,0.4062,development
+06059075902,Orange,0.4058,holdout
+06013359203,Contra Costa,0.4055,development
+06059042315,Orange,0.4054,development
+06079012404,San Luis Obispo,0.405,development
+06113010510,Yolo,0.405,development
+06037980002,Los Angeles,0.4049,development
+06071010424,San Bernardino,0.4048,development
+06019007204,Fresno,0.4046,development
+06059063807,Orange,0.4046,development
+06087122004,Santa Cruz,0.4042,holdout
+06113010607,Yolo,0.4036,holdout
+06059063007,Orange,0.4034,development
+06081608600,San Mateo,0.4032,development
+06083980000,Santa Barbara,0.4029,development
+06077004600,San Joaquin,0.4019,holdout
+06013338203,Contra Costa,0.4017,holdout
+06111001510,Ventura,0.4013,holdout
+06073010019,San Diego,0.4001,holdout
+06077004107,San Joaquin,0.3995,development
+06047000301,Merced,0.3992,development
+06071012001,San Bernardino,0.399,development
+06077003700,San Joaquin,0.3989,development
+06073010018,San Diego,0.3982,development
+06081603000,San Mateo,0.3982,development
+06111006101,Ventura,0.3982,holdout
+06097153808,Sonoma,0.398,development
+06065044300,Riverside,0.3977,holdout
+06073005103,San Diego,0.3973,development
+06111980000,Ventura,0.397,development
+06013354002,Contra Costa,0.3953,development
+06081606100,San Mateo,0.3951,development
+06023000800,Humboldt,0.3951,development
+06079011901,San Luis Obispo,0.395,development
+06075060702,San Francisco,0.3944,development
+06111005308,Ventura,0.394,development
+06067007107,Sacramento,0.3939,development
+06083001307,Santa Barbara,0.3939,development
+06059042114,Orange,0.3937,holdout
+06097154201,Sonoma,0.3936,holdout
+06111001201,Ventura,0.3927,development
+06079010505,San Luis Obispo,0.3923,development
+06037500300,Los Angeles,0.3916,development
+06113010204,Yolo,0.3914,development
+06111008201,Ventura,0.3912,development
+06047000901,Merced,0.3912,development
+06067005404,Sacramento,0.3912,development
+06085504506,Santa Clara,0.3911,development
+06001431200,Alameda,0.3909,holdout
+06037101400,Los Angeles,0.3907,development
+06073008375,San Diego,0.3904,development
+06037310705,Los Angeles,0.3899,development
+06073017058,San Diego,0.3891,development
+06073020310,San Diego,0.3889,holdout
+06071009300,San Bernardino,0.3887,holdout
+06037980036,Los Angeles,0.3886,development
+06053010400,Monterey,0.388,development
+06085512603,Santa Clara,0.3873,development
+06075980300,San Francisco,0.3873,development
+06037701802,Los Angeles,0.3872,holdout
+06071025000,San Bernardino,0.3866,development
+06071007305,San Bernardino,0.3865,development
+06099003804,Stanislaus,0.3863,development
+06111007515,Ventura,0.3863,holdout
+06047000601,Merced,0.3858,development
+06013350000,Contra Costa,0.3856,development
+06013329000,Contra Costa,0.3853,development
+06095252605,Solano,0.3853,development
+06073014803,San Diego,0.3844,development
+06111001509,Ventura,0.3844,development
+06073018515,San Diego,0.3841,development
+06013314103,Contra Costa,0.384,holdout
+06107001006,Tulare,0.3838,development
+06067007011,Sacramento,0.3834,development
+06037502700,Los Angeles,0.3833,development
+06107001306,Tulare,0.3833,development
+06071008403,San Bernardino,0.3833,development
+06073008507,San Diego,0.383,development
+06073008367,San Diego,0.3828,development
+06007001200,Butte,0.3818,holdout
+06073017034,San Diego,0.3817,development
+06085506302,Santa Clara,0.3816,development
+06071012500,San Bernardino,0.3811,development
+06111004600,Ventura,0.381,development
+06001444100,Alameda,0.381,development
+06037401801,Los Angeles,0.3809,development
+06061021109,Placer,0.3807,development
+06029005804,Kern,0.3803,development
+06071011700,San Bernardino,0.3801,development
+06059086407,Orange,0.38,development
+06067009635,Sacramento,0.3798,holdout
+06025010101,Imperial,0.3797,development
+06071007410,San Bernardino,0.3792,development
+06059042333,Orange,0.3792,development
+06013313102,Contra Costa,0.3792,development
+06071010037,San Bernardino,0.3786,development
+06037108202,Los Angeles,0.3782,development
+06063000501,Plumas,0.3781,development
+06007000201,Butte,0.3778,development
+06089010500,Shasta,0.3776,development
+06007003002,Butte,0.3776,development
+06109002102,Tuolumne,0.3773,development
+06067001900,Sacramento,0.3771,development
+06109001200,Tuolumne,0.377,development
+06081607400,San Mateo,0.3768,development
+06013313105,Contra Costa,0.376,development
+06029002813,Kern,0.376,development
+06079012102,San Luis Obispo,0.3754,development
+06073016403,San Diego,0.3752,holdout
+06061021603,Placer,0.3752,holdout
+06073017308,San Diego,0.3748,holdout
+06073019905,San Diego,0.3737,development
+06037122000,Los Angeles,0.3734,development
+06067004502,Sacramento,0.373,development
+06067003900,Sacramento,0.3729,development
+06085511705,Santa Clara,0.3728,development
+06085512401,Santa Clara,0.3725,development
+06081612500,San Mateo,0.3724,development
+06053012601,Monterey,0.3723,holdout
+06065031200,Riverside,0.3723,development
+06019003500,Fresno,0.3721,development
+06061020501,Placer,0.3721,development
+06069000100,San Benito,0.3714,holdout
+06111002102,Ventura,0.3713,development
+06045011102,Mendocino,0.3713,development
+06013382000,Contra Costa,0.3708,development
+06097151307,Sonoma,0.3706,holdout
+06065042515,Riverside,0.3706,development
+06073020304,San Diego,0.3702,holdout
+06071002046,San Bernardino,0.3702,holdout
+06065049400,Riverside,0.3698,development
+06031000800,Kings,0.3696,holdout
+06001430500,Alameda,0.3696,holdout
+06029005700,Kern,0.3695,development
+06065043503,Riverside,0.3692,holdout

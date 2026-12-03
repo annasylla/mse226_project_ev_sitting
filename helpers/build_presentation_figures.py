@@ -307,13 +307,13 @@ def fig_f():
     for mask in (~dac, dac):
         rates.append(a.loc[mask, OUTCOME].mean()); ns.append(int(mask.sum()))
     los, his = zip(*[wilson(r, n) for r, n in zip(rates, ns)])
-    bars = ax.bar(["Not DAC", "DAC"], rates, width=0.5, color=[GREY, BLUE],
+    # Tract counts go under the bar names: written on the bars, they vanished into the grey one.
+    bars = ax.bar([f"Not DAC\n{ns[0]:,} tracts", f"DAC\n{ns[1]:,} tracts"], rates, width=0.5, color=[GREY, BLUE],
                   yerr=[np.array(rates)-np.array(los), np.array(his)-np.array(rates)],
                   capsize=7, error_kw={"ecolor": INK, "lw": 1.5})
-    for b, r, n in zip(bars, rates, ns):
+    for b, r in zip(bars, rates):
         ax.text(b.get_x()+b.get_width()/2, r+0.021, f"{r:.1%}", ha="center", fontsize=17,
                 color=INK, fontfamily=TITLE_FONT)
-        ax.text(b.get_x()+b.get_width()/2, 0.008, f"n={n:,}", ha="center", fontsize=12, color=BG)
     ax.set_ylim(0, 0.26); ax.set_ylabel("share with a charger")
     ax.grid(axis="x", visible=False)
     title(ax, "1. On its own: no gap", size=16)
@@ -346,15 +346,19 @@ def fig_f():
     ax.scatter([orv], [0], s=260, color=BLUE, zorder=3)
     ax.axvline(1.0, color=INK, linewidth=1.5)
     ax.text(orv, 0.42, f"{orv:.2f}x", ha="center", fontsize=22, color=INK, fontfamily=TITLE_FONT)
-    ax.text(1.0, -0.52, "no difference", ha="center", fontsize=12, color=INK)
+    ax.text(1.015, -0.52, "no difference", ha="left", fontsize=12, color=INK)   # beside the line, not across it
     ax.set_xlim(0.6, 1.25); ax.set_ylim(-0.8, 0.9)
     ax.set_yticks([])
     ax.set_xlabel("odds ratio, fully adjusted", fontsize=14)
     ax.grid(axis="y", visible=False)
     title(ax, "3. Adjusted: 17% lower odds", size=16)
-    fig.text(0.5, -0.09, "Adjusted for density, highway distance, housing type and income.   "
-             "p = 0.030 with robust SEs — one of our weakest significant results.\nSurvives a "
-             "Benjamini-Hochberg correction (0.040); does not survive Bonferroni (0.48).",
+    # p-values read from the Part 2 results, not typed in: the old Bonferroni figure (0.48) predated
+    # the switch to robust standard errors, while the report's Table 4 has 0.449.
+    mt = pd.read_csv("results/multiple_testing.csv", index_col=0).loc["sb535_dac"]
+    assert mt["sig_bh"] == "*" and pd.isna(mt["sig_bonf"]), "the footnote's survives / does not survive is out of date"
+    fig.text(0.5, -0.12, "Adjusted for density, highway distance, housing type and income.   "
+             f"p = {mt['p']:.3f} with robust SEs — one of our weakest significant results.\nSurvives a "
+             f"Benjamini-Hochberg correction ({mt['p_bh']:.3f}); does not survive Bonferroni ({mt['p_bonf']:.2f}).",
              ha="center", fontsize=13, color=ORANGE, linespacing=1.5)
     fig.subplots_adjust(wspace=0.52)
     save(fig, OUT / "f_dac_cancellation.png")
@@ -390,8 +394,182 @@ def fig_g():
     save(fig, OUT / "g_dev_vs_holdout.png")
 
 
+# ---------------------------------------------------------------- H. the shortlist map
+
+def fig_h():
+    """Recommendation 1 -- rank tracts, subtract what exists, hand reviewers the mismatches.
+
+    Reads results/tract_predictions.csv, written by models/candidate_gaps.ipynb: every tract's
+    out-of-sample probability from the Part 1 model (out-of-fold for development tracts, the final
+    model for the holdout), and the candidate gaps -- top 10% of probability, no charger today.
+    """
+    import geopandas as gpd
+    from matplotlib.patches import Patch, Rectangle
+    pred = pd.read_csv("results/tract_predictions.csv", dtype={"GEOID": str})
+    tracts = gpd.read_file("data/raw/tl_2024_06_tract.zip", columns=["GEOID"]).to_crs(3310)
+    tracts = tracts.merge(pred[["GEOID", OUTCOME, "gap"]], on="GEOID", how="left")
+    gap = tracts["gap"].eq(True)                 # the 23 tracts not in the dataset are NaN: not gaps
+    charger = tracts[OUTCOME] == 1
+    other = (tracts[OUTCOME] == 0) & ~gap
+    light_green = "#9fcf9f"    # chargers step back so the orange carries the slide
+
+    fig = plt.figure(figsize=(13, 7.6))
+    ax = fig.add_axes([0.0, 0.06, 0.47, 0.82])
+    # Two zooms of about the same shape, stacked and pulled left against the state map (anchor "W").
+    insets = {"Bay Area": ((-122.75, 37.15, -121.55, 38.05), fig.add_axes([0.47, 0.485, 0.53, 0.395])),
+              "Greater Los Angeles": ((-118.75, 33.6, -117.55, 34.35), fig.add_axes([0.47, 0.075, 0.53, 0.37]))}
+    for _, inset in insets.values():
+        inset.set_anchor("W")
+    for a, lw in [(ax, 0.0)] + [(i, 0.15) for _, i in insets.values()]:
+        tracts[tracts[OUTCOME].isna()].plot(ax=a, color="white", edgecolor=GREY, linewidth=lw)
+        tracts[other].plot(ax=a, color=GREY, edgecolor="white", linewidth=lw)
+        tracts[charger].plot(ax=a, color=light_green, edgecolor="white", linewidth=lw)
+        tracts[gap].plot(ax=a, color=ORANGE, edgecolor="white", linewidth=lw)
+        a.set_axis_off()
+    for name, ((lon0, lat0, lon1, lat1), inset) in insets.items():
+        x0, y0, x1, y1 = gpd.GeoSeries(gpd.points_from_xy([lon0, lon1], [lat0, lat1]),
+                                       crs=4326).to_crs(3310).total_bounds
+        inset.set_xlim(x0, x1); inset.set_ylim(y0, y1)
+        inset.text(0.5, -0.06, name, transform=inset.transAxes, ha="center", fontsize=15, color=INK)
+        ax.add_patch(Rectangle((x0, y0), x1 - x0, y1 - y0, fill=False, edgecolor=INK, linewidth=1.3))
+
+    n_gap, n_charger, n_other = int(gap.sum()), int(charger.sum()), int(other.sum())
+    top = pred[pred["top"]]
+    fig.legend(handles=[Patch(color=ORANGE, label=f"Candidate gap ({n_gap:,} tracts)"),
+                        Patch(color=light_green, label=f"Has a DC fast charger ({n_charger:,})"),
+                        Patch(color=GREY, label=f"Other tracts ({n_other:,})")],
+               loc="lower center", bbox_to_anchor=(0.5, -0.03), ncol=3, fontsize=15,
+               handlelength=1.4, handleheight=1.1, columnspacing=2.2)
+    title(fig, f"The shortlist: {n_gap} tracts where the market points, but no charger yet",
+          size=21, x=0.02, y=1.0, ha="left")
+    fig.text(0.02, 0.925, f"In the model's top 10%, but no fast charger today.  Across that top 10%, "
+             f"{top[OUTCOME].mean():.0%} already have one (vs {pred[OUTCOME].mean():.0%} statewide).",
+             fontsize=15, color=INK)
+    save(fig, OUT / "h_candidate_gaps.png")
+
+
+# ---------------------------------------------------------------- I. how strong is the DAC evidence
+
+def fig_i():
+    """Slide 6, under fig_f -- why the DAC result is "suggestive": same direction everywhere, but
+    it clears only some of the bars we set. Odds ratios from the Part 2 fits (robust SEs), the
+    percentile bootstrap (results/bootstrap_ci.csv) and the multiple-testing table."""
+    md, mh, _, _, _, _ = inference_fits()
+    boot = pd.read_csv("results/bootstrap_ci.csv", index_col=0).loc["sb535_dac"]
+    mt = pd.read_csv("results/multiple_testing.csv", index_col=0).loc["sb535_dac"]
+    ci_dev, ci_hold = md.conf_int().loc["sb535_dac"], mh.conf_int().loc["sb535_dac"]
+    rows = [("Development · robust SE", md.params["sb535_dac"], ci_dev[0], ci_dev[1]),
+            ("Development · bootstrap", boot["coef"], boot["pct_lo"], boot["pct_hi"]),
+            (f"Holdout · {int(mh.nobs):,} tracts", mh.params["sb535_dac"], ci_hold[0], ci_hold[1])]
+    p_hold = mh.pvalues["sb535_dac"]
+    checks = [("Significant at 5%", f"p = {mt['p']:.3f}", mt["p"] < 0.05),
+              ("Bootstrap interval excludes 1", f"[{np.exp(boot['pct_lo']):.2f}, {np.exp(boot['pct_hi']):.2f}]",
+               boot["pct_hi"] < 0),
+              ("Benjamini-Hochberg", f"p = {mt['p_bh']:.3f}", mt["p_bh"] < 0.05),
+              ("Bonferroni", f"p = {mt['p_bonf']:.2f}", mt["p_bonf"] < 0.05),
+              ("Holdout", f"p = {p_hold:.2f}", p_hold < 0.05)]
+
+    fig = plt.figure(figsize=(15, 4.6))
+    ax = fig.add_axes([0.17, 0.17, 0.40, 0.66])
+    ys = np.arange(len(rows))[::-1]
+    for y, (label, b, lo, hi) in zip(ys, rows):
+        color = BLUE if hi < 0 else "#9db0c8"        # pale when the interval reaches "no difference"
+        ax.hlines(y, np.exp(lo), np.exp(hi), color=color, linewidth=4)
+        ax.scatter([np.exp(b)], [y], s=200, color=color, zorder=3)
+        # above the point: beside the interval it would sit on the "no difference" line
+        ax.text(np.exp(b), y + 0.22, f"{np.exp(b):.2f}x", ha="center", va="bottom", fontsize=15,
+                color=INK, fontfamily=TITLE_FONT)
+    ax.axvline(1.0, color=INK, linewidth=1.5)
+    ax.text(1.015, len(rows) - 0.45, "no difference", ha="left", fontsize=12, color=INK)
+    ax.set_yticks(ys, [r[0] for r in rows])
+    ax.set_xlim(0.55, 1.45); ax.set_ylim(-0.6, len(rows) - 0.3)
+    ax.set_xlabel("odds ratio for a DAC tract, 95% interval")
+    ax.grid(axis="y", visible=False)
+    title(ax, "Every estimate points the same way…", size=17)
+
+    # The scorecard: one line per bar the result has to clear. ✓ / ✗ from DejaVu Sans, which
+    # matplotlib ships; the body font has no such glyphs.
+    x0, y_top, step = 0.64, 0.74, 0.135
+    fig.text(x0, 0.86, f"…but it clears only {sum(c[2] for c in checks)} of {len(checks)} bars",
+             fontfamily=TITLE_FONT, fontsize=17, color=INK)
+    for k, (name, value, passed) in enumerate(checks):
+        y = y_top - k * step
+        fig.text(x0, y, "✓" if passed else "✗", fontfamily="DejaVu Sans", fontsize=19,
+                 color=BLUE if passed else ORANGE, va="center", fontweight="bold")
+        fig.text(x0 + 0.03, y, name, fontsize=15, color=INK, va="center")
+        fig.text(x0 + 0.345, y, value, fontsize=15, color=INK, va="center", ha="right")
+    save(fig, OUT / "i_dac_evidence.png")
+
+
+# ---------------------------------------------------------------- J. limitations
+
+def fig_j():
+    """Slide 7 -- what the results can say and what they cannot, as two columns of cards in the
+    style of fig_a. The numbers on the cards are read from the results, not typed in:
+    the log-loss gain over the base rate (results/test_scores.csv), the candidate gaps
+    (results/tract_predictions.csv) and the Part 2 fits."""
+    md, mh, _, _, _, _ = inference_fits()
+    slopes = [c for c in md.params.index if c != "const"]
+
+    sc = pd.read_csv("results/test_scores.csv").set_index(["model", "metric"])
+    gain = [1 - sc.loc[("XGBoost", "log_loss"), col] / sc.loc[("Base rate", "log_loss"), col]
+            for col in ("cv_mean", "test")]
+    n_gap = int(pd.read_csv("results/tract_predictions.csv")["gap"].sum())
+    dac_drop = 1 - np.exp(md.params["sb535_dac"])
+
+    # The "can say" cards make two claims the fits must keep backing up.
+    drivers = ["sf_detached_share", "dist_highway_km", "traffic"]
+    assert (mh.pvalues[drivers] < 0.05).all(), "a named driver is no longer significant on the holdout"
+    z = ((mh.params - md.params) / np.sqrt(mh.bse**2 + md.bse**2))[slopes]
+    assert z.abs().max() < 1.96, "a coefficient now differs significantly between the two samples"
+
+    # One line per card, eight words at most: the headings carry the message, the detail is said aloud.
+    can = [
+        ("Rank tracts better than the baseline",
+         f"{100 * min(gain):.0f}–{max(gain):.0%} lower log loss, confirmed on the holdout"),
+        ("Build a shortlist for review", f"{n_gap} tracts with high scores and no charger"),
+        ("Name what goes with chargers", "Housing type, highway access, traffic"),
+        ("Flag a possible DAC deficit", f"{dac_drop:.0%} lower odds: suggestive, not settled"),
+    ]
+    cannot = [  # the first one is the card the slide turns on
+        ("Where the market should be", "It learns the market's past choices, biases included"),
+        ("Why chargers are where they are",      # confounding, said aloud rather than written
+         "Gas stations, land, grid capacity: unobserved"),
+        ("That income doesn't matter", "No signal is not proof of no effect"),
+        ("The effect of area or pollution", "Bigger tracts win by default; pollution tracks traffic"),
+    ]
+
+    fig, ax = plt.subplots(figsize=(13, 6.0))
+    w, h, gap_x, gap_y = 1.0, 0.24, 0.07, 0.045
+    top = 4 * h + 3 * gap_y
+    for col, (header, cards, accent) in enumerate([("What our results can say", can, BLUE),
+                                                   ("What they cannot say", cannot, ORANGE)]):
+        x = col * (w + gap_x)
+        ax.text(x + 0.01, top + 0.075, header, ha="left", va="center", fontsize=21,
+                fontfamily=TITLE_FONT, color=INK)
+        ax.plot([x + 0.01, x + w], [top + 0.025] * 2, color=accent, linewidth=3, solid_capstyle="butt")
+        for k, (head, body) in enumerate(cards):
+            y = top - (k + 1) * h - k * gap_y
+            # The key card gets an orange border only: a filled orange card would borrow the colour
+            # that means "candidate gap" on the slide 8 map.
+            hot = col == 1 and k == 0
+            ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.008,rounding_size=0.018",
+                                        facecolor="#efeeea", edgecolor=ORANGE if hot else GREY,
+                                        linewidth=3.5 if hot else 1.2))
+            fg = INK
+            ax.text(x + 0.04, y + h * 0.65, head, ha="left", va="center", fontsize=17,
+                    fontfamily=TITLE_FONT, color=fg)
+            ax.text(x + 0.04, y + h * 0.30, body, ha="left", va="center", fontsize=14, color=fg)
+
+    ax.set_xlim(-0.02, 2 * w + gap_x + 0.02)
+    ax.set_ylim(-0.03, top + 0.13)
+    ax.axis("off")
+    save(fig, OUT / "j_limitations.png")
+
+
 FIGURES = {"fig_a": fig_a, "fig_b": fig_b, "fig_c": fig_c, "fig_d": fig_d,
-           "fig_e": fig_e, "fig_f": fig_f, "fig_g": fig_g}
+           "fig_e": fig_e, "fig_f": fig_f, "fig_g": fig_g, "fig_h": fig_h, "fig_i": fig_i,
+           "fig_j": fig_j}
 
 if __name__ == "__main__":
     apply_style()

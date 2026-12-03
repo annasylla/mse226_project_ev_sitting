@@ -29,6 +29,7 @@ FIGURES = {
     "10_calibration_xgboost.png":      ("models/model_xgboost.ipynb", "xgb13cell", 0),
     "11_permutation_importance_rf.png": ("models/model_random_forest.ipynb", "c59abacf", 0),
     "12_decision_tree_set_b.png":      ("models/model_tree.ipynb", "b1d6897f", 1),
+    # 13_test_evaluation_table.png is not a notebook output: helpers/test_table.py draws it.
 }
 
 
