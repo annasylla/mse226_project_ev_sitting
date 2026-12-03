@@ -151,6 +151,10 @@ tables: figure 09, the model comparison, which `python helpers/model_table.py` r
 per-fold scores in `results/`, and figure 13, the holdout evaluation, which `python helpers/test_table.py`
 rebuilds from `results/test_scores.csv` and the same per-fold scores.
 
+Figure 14 and the Part 2 report tables in `reports/` (Tables 3 and 4) are drawn from `results/` by
+`python helpers/bootstrap_report.py` and `python helpers/multiple_testing_table.py`; rerun them after
+re-executing the bootstrap or multiple-testing notebook.
+
 | File | What it shows | From |
 |---|---|---|
 | `01_tract_map.png` | Training tracts with and without a DC fast charger | `data_exploration.ipynb` |
@@ -166,6 +170,7 @@ rebuilds from `results/test_scores.csv` and the same per-fold scores.
 | `11_permutation_importance_rf.png` | Permutation importance, tuned random forest | `model_random_forest.ipynb` |
 | `12_decision_tree_set_b.png` | The pruned decision tree on Set B, first four levels | `model_tree.ipynb` |
 | `13_test_evaluation_table.png` | Table: XGBoost (Set A) and the base rate, Part 1 cross-validation vs the holdout | `helpers/test_table.py` |
+| `14_bootstrap_ci.png` | Standard, normal-bootstrap and percentile-bootstrap 95% intervals per coefficient, Part 2 (c) | `helpers/bootstrap_report.py` |
 
 ## Data sources
 

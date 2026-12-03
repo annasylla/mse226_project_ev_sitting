@@ -200,16 +200,41 @@ def fig_c():
 # ---------------------------------------------------------------- D. effect sizes
 
 def fig_d():
-    """Slide 5 -- odds ratio per interquartile shift, with 95% intervals."""
+    """Slide 5 -- odds ratio per interquartile shift, with 95% intervals.
+
+    Tract area is left off (it is a control for the containment artifact, not a finding) and so is
+    diesel PM (kept in the model, dropped from the slide). Density gets one row per urban class,
+    because with the interaction the bare density coefficient is the rural slope only.
+    """
     m, _, X, _, _, _ = inference_fits()
-    nums = [c for c in X.columns if c != "const" and X[c].nunique() > 2
-            and not c.startswith("density_x_")]
-    iqr = X[nums].quantile(0.75) - X[nums].quantile(0.25)
-    ci = m.conf_int().loc[nums]
-    d = pd.DataFrame({"or": np.exp(m.params[nums] * iqr),
-                      "lo": np.exp(ci[0] * iqr), "hi": np.exp(ci[1] * iqr),
-                      "p": m.pvalues[nums]})
-    d = d.reindex(d["or"].apply(lambda v: abs(np.log(v))).sort_values().index)
+    b, V = m.params, m.cov_params()
+    q = lambda c: X[c].quantile(0.75) - X[c].quantile(0.25)
+    rows = {}
+
+    def add(label, terms, iqr):
+        w = pd.Series(0.0, index=b.index)
+        w[terms] = 1.0
+        est, se = float(w @ b), float(np.sqrt(w @ V @ w))
+        z = est / se
+        p = 2 * (1 - __import__("scipy.stats", fromlist=["norm"]).norm.cdf(abs(z)))
+        rows[label] = {"or": np.exp(est * iqr), "lo": np.exp((est - 1.96*se) * iqr),
+                       "hi": np.exp((est + 1.96*se) * iqr), "p": p}
+
+    for c in ["traffic", "median_hh_income", "zero_vehicle_share", "sf_detached_share",
+              "dist_highway_km"]:
+        add(PRETTY[c], [c], q(c))
+    dens_iqr = q("pop_density_km2")
+    add("Density (rural)", ["pop_density_km2"], dens_iqr)
+    add("Density (suburban)", ["pop_density_km2", "density_x_urban_class_suburban"], dens_iqr)
+    add("Density (urban)", ["pop_density_km2", "density_x_urban_class_urban"], dens_iqr)
+
+    d = pd.DataFrame(rows).T.astype(float)
+    # Others sorted by size at the bottom; the three density rows grouped on top (rural first).
+    dens = ["Density (urban)", "Density (suburban)", "Density (rural)"]
+    rest = d.drop(dens)
+    rest = rest.reindex(rest["or"].apply(lambda v: abs(np.log(v))).sort_values().index)
+    d = pd.concat([rest, d.loc[dens]])
+    print(d.round(3))
 
     fig, ax = plt.subplots(figsize=(11, 6.4))
     y = np.arange(len(d))
@@ -218,15 +243,17 @@ def fig_d():
     ax.hlines(y, d["lo"], d["hi"], color=colors, linewidth=3)
     ax.scatter(d["or"], y, s=170, color=colors, zorder=3)
     ax.axvline(1.0, color=INK, linewidth=1.5)
-    ax.set_yticks(y, [PRETTY.get(i, i) for i in d.index])
+    ax.set_yticks(y, list(d.index))
     ax.set_xscale("log")
     ax.set_xticks([0.5, 0.7, 1.0, 1.5, 2.0], ["0.5x", "0.7x", "no change", "1.5x", "2x"])
     ax.minorticks_off()
     ax.set_xlabel("change in the odds per interquartile shift\n"
                   "left = less likely          right = more likely")
     ax.grid(axis="y", visible=False)
+    ax.axhline(len(d) - 3.5, color=GREY, linewidth=1, linestyle="--")
     title(ax, "What predicts a fast charger")
-    fig.text(0.13, -0.11, "Grey = not significant at the 5% level.", fontsize=13, color=INK)
+    fig.text(0.13, -0.11, "Grey = not significant at the 5% level. "
+             "Model also controls for tract area and diesel PM.", fontsize=13, color=INK)
     save(fig, OUT / "d_effect_sizes.png")
 
 
